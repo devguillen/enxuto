@@ -10,14 +10,20 @@ export type Processing =
   | { status: 'done'; result: Result }
   | { status: 'error'; message: string };
 
+type Inputs = { pages: State['pages']; sources: Map<string, State['sources'][string]>; settings: State['settings'] };
+
+/** O estado guarda para quais entradas o resultado foi calculado. */
+type Stored = Processing & { inputs?: Inputs };
+
 /**
  * Refaz o arquivo final sempre que algo muda, depois de uma pequena pausa
  * (para não recomprimir a cada clique). Um pedido novo cancela o anterior.
  */
 export function useProcessing(state: State): Processing {
-  const [processing, setProcessing] = useState<Processing>({ status: 'empty' });
+  const [processing, setProcessing] = useState<Stored>({ status: 'empty' });
   const { pages, sources, settings } = state;
   const sourceMap = useMemo(() => new Map(Object.entries(sources)), [sources]);
+  const inputs = useMemo<Inputs>(() => ({ pages, sources: sourceMap, settings }), [pages, sourceMap, settings]);
   const hasPages = pages.length > 0;
 
   useEffect(() => {
@@ -32,9 +38,9 @@ export function useProcessing(state: State): Processing {
       try {
         const result = await run({
           engine: getEngine(),
-          sources: sourceMap,
-          pages,
-          settings,
+          sources: inputs.sources,
+          pages: inputs.pages,
+          settings: inputs.settings,
           signal: controller.signal,
           onProgress: (progress) => {
             if (!controller.signal.aborted) {
@@ -42,13 +48,14 @@ export function useProcessing(state: State): Processing {
             }
           },
         });
-        if (!controller.signal.aborted) setProcessing({ status: 'done', result });
+        if (!controller.signal.aborted) setProcessing({ status: 'done', result, inputs });
       } catch (error) {
         if (error instanceof AbortedError || controller.signal.aborted) return;
         console.error(error);
         setProcessing({
           status: 'error',
           message: error instanceof Error ? error.message : 'Algo deu errado ao montar o arquivo.',
+          inputs,
         });
       }
     }, 280);
@@ -56,7 +63,12 @@ export function useProcessing(state: State): Processing {
       controller.abort();
       window.clearTimeout(timer);
     };
-  }, [hasPages, pages, sourceMap, settings]);
+  }, [hasPages, inputs]);
 
-  return hasPages ? processing : { status: 'empty' };
+  if (!hasPages) return { status: 'empty' };
+  // Mudou algo depois do último resultado? Ele já está velho: nada de baixar o arquivo anterior.
+  if (processing.inputs && processing.inputs !== inputs) {
+    return { status: 'working', progress: null, previous: processing.status === 'done' ? processing.result : null };
+  }
+  return processing;
 }
