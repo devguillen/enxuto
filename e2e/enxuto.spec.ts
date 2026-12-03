@@ -110,11 +110,16 @@ test.describe('páginas', () => {
     const cards = page.getByRole('list', { name: 'Páginas, na ordem do arquivo' }).getByRole('button', { name: /Arraste para mudar a ordem/ });
     await expect(cards).toHaveCount(3);
 
-    // Move a página 1 para a posição 2 com espaço, seta e espaço.
+    // Move a página 1 para a posição 2 com espaço, seta e espaço, esperando cada
+    // anúncio do leitor de tela, como faz quem usa o teclado.
+    const announcer = page.locator('[id^="DndLiveRegion"]');
     await cards.first().focus();
     await page.keyboard.press('Space');
+    await expect(announcer).toContainText('Página 1 sobre a posição 1');
     await page.keyboard.press('ArrowRight');
+    await expect(announcer).toContainText('sobre a posição 2');
     await page.keyboard.press('Space');
+    await expect(announcer).toContainText('movida para a posição 2');
     await expect(cards.first()).toHaveAccessibleName(/contrato\.pdf página 2/);
 
     await page.getByRole('button', { name: 'Girar a página 1 para a direita' }).click();
