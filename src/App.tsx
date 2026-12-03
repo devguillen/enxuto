@@ -6,6 +6,7 @@ import { Envelope, useFilePickers } from './ui/Envelope';
 import { Download, Lock } from './ui/icons';
 import { PageGrid } from './ui/PageGrid';
 import { PasswordDialog } from './ui/PasswordDialog';
+import { PreviewDialog } from './ui/PreviewDialog';
 import { ScanEditor } from './ui/ScanEditor';
 import { SendPanel } from './ui/SendPanel';
 import { Toast, useToast } from './ui/Toast';
@@ -25,7 +26,7 @@ export default function App() {
   const [importing, setImporting] = useState<{ done: number; total: number } | null>(null);
   const [password, setPassword] = useState<PasswordRequest | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
-  const [, setPreviewing] = useState(false);
+  const [previewing, setPreviewing] = useState(false);
 
   useEffect(() => saveSettings(state.settings), [state.settings]);
 
@@ -250,6 +251,16 @@ export default function App() {
             />
           );
         })()}
+
+      {previewing && result && (
+        <PreviewDialog
+          result={result}
+          fileName={`${(state.settings.fileName.trim() || 'documento').replace(/\.(pdf|jpe?g|zip)$/i, '')}${
+            result.mime === 'application/pdf' ? '.pdf' : result.mime === 'application/zip' ? '.zip' : '.jpg'
+          }`}
+          onClose={() => setPreviewing(false)}
+        />
+      )}
 
       {password && (
         <PasswordDialog
