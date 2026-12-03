@@ -46,7 +46,20 @@ export function detectDocument(src: Raster): Detection | null {
     if (candidate && (!best || candidate.confidence > best.confidence)) best = candidate;
   }
   if (!best) return null;
-  return { quad: scaleQuad(best.quad, src.width / w, src.height / h), confidence: best.confidence };
+  return { quad: scaleQuad(insetQuad(best.quad, 1.2), src.width / w, src.height / h), confidence: best.confidence };
+}
+
+/**
+ * Puxa cada canto um pouco para dentro. A borda da folha na foto é uma faixa
+ * borrada; sem isso, sobra um fio da mesa na beirada do documento.
+ */
+export function insetQuad(quad: Quad, amount: number): Quad {
+  const cx = quad.reduce((s, p) => s + p.x, 0) / 4;
+  const cy = quad.reduce((s, p) => s + p.y, 0) / 4;
+  return quad.map((p) => {
+    const d = Math.hypot(cx - p.x, cy - p.y) || 1;
+    return { x: p.x + ((cx - p.x) / d) * amount, y: p.y + ((cy - p.y) / d) * amount };
+  }) as Quad;
 }
 
 function bestRegionQuad(mask: Uint8Array, w: number, h: number): Detection | null {
