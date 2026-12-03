@@ -10,6 +10,7 @@ import { PreviewDialog } from './ui/PreviewDialog';
 import { ScanEditor } from './ui/ScanEditor';
 import { SendPanel } from './ui/SendPanel';
 import { Toast, useToast } from './ui/Toast';
+import { useDownload } from './ui/useDownload';
 import { useProcessing } from './ui/useProcessing';
 
 interface PasswordRequest {
@@ -115,6 +116,7 @@ export default function App() {
 
   const empty = state.pages.length === 0;
   const result = processing.status === 'done' ? processing.result : null;
+  const download = useDownload(result, state.settings.fileName, state.settings.format);
 
   return (
     <>
@@ -190,6 +192,7 @@ export default function App() {
                 settings={state.settings}
                 pageCount={state.pages.length}
                 processing={processing}
+                download={download}
                 onChange={(patch) => dispatch({ type: 'settings', patch })}
                 onPreview={() => setPreviewing(true)}
               />
@@ -207,18 +210,21 @@ export default function App() {
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-linha bg-papel/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
           <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-3">
             <div className="min-w-0">
-              <p className="text-xs text-suave">de {formatBytes(state.settings.limit)}</p>
               <p className={`text-lg leading-tight font-extrabold ${result && !result.fits ? 'text-erro' : ''}`}>
                 {result ? formatBytes(result.size) : 'Calculando…'}
               </p>
+              <p className="text-xs text-suave">
+                {result ? (result.fits ? 'cabe' : 'não cabe') : ''} no limite de {formatBytes(state.settings.limit)}
+              </p>
             </div>
             <a
-              href="#envio"
+              href={download.url ?? undefined}
+              download={download.name}
+              aria-disabled={!download.url}
               onClick={(e) => {
-                e.preventDefault();
-                document.querySelector('aside[aria-label="Envio"]')?.scrollIntoView({ behavior: 'smooth' });
+                if (!download.url) e.preventDefault();
               }}
-              className="btn btn-primario"
+              className={`btn btn-primario ${download.url ? '' : 'pointer-events-none opacity-45'}`}
             >
               <Download />
               Baixar
@@ -252,15 +258,7 @@ export default function App() {
           );
         })()}
 
-      {previewing && result && (
-        <PreviewDialog
-          result={result}
-          fileName={`${(state.settings.fileName.trim() || 'documento').replace(/\.(pdf|jpe?g|zip)$/i, '')}${
-            result.mime === 'application/pdf' ? '.pdf' : result.mime === 'application/zip' ? '.zip' : '.jpg'
-          }`}
-          onClose={() => setPreviewing(false)}
-        />
-      )}
+      {previewing && result && <PreviewDialog result={result} fileName={download.name} onClose={() => setPreviewing(false)} />}
 
       {password && (
         <PasswordDialog

@@ -1,10 +1,11 @@
-import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { formatBytes, KB, MB, parseSize } from '../core/bytes';
 import type { ColorMode } from '../core/filters';
 import type { Settings } from '../engine/types';
 import { FitMeter } from './FitMeter';
 import { Download, Eye } from './icons';
 import type { Processing } from './useProcessing';
+import type { Download as DownloadInfo } from './useDownload';
 
 const LIMITS = [200 * KB, 500 * KB, 1 * MB, 2 * MB, 5 * MB, 10 * MB];
 
@@ -19,22 +20,15 @@ interface Props {
   settings: Settings;
   pageCount: number;
   processing: Processing;
+  download: DownloadInfo;
   onChange: (patch: Partial<Settings>) => void;
   onPreview: () => void;
 }
 
-export function SendPanel({ settings, pageCount, processing, onChange, onPreview }: Props) {
+export function SendPanel({ settings, pageCount, processing, download, onChange, onPreview }: Props) {
   const result = processing.status === 'done' ? processing.result : null;
-  const ready = !!result && processing.status === 'done';
-  const extension = result ? (result.mime === 'application/zip' ? '.zip' : result.mime === 'image/jpeg' ? '.jpg' : '.pdf') : settings.format === 'pdf' ? '.pdf' : '.jpg';
-
-  // URL do arquivo para baixar, criada e descartada junto com o resultado.
-  const url = useMemo(() => (result ? URL.createObjectURL(new Blob([result.bytes as BlobPart], { type: result.mime })) : null), [result]);
-  useEffect(() => () => {
-    if (url) URL.revokeObjectURL(url);
-  }, [url]);
-
-  const downloadName = `${(settings.fileName.trim() || 'documento').replace(/\.(pdf|jpe?g|zip)$/i, '')}${extension}`;
+  const ready = !!result && !!download.url;
+  const { extension, url, name: downloadName } = download;
   const label =
     extension === '.zip' ? `Baixar ${pageCount} imagens (.zip)` : extension === '.jpg' ? 'Baixar imagem' : 'Baixar PDF';
 
