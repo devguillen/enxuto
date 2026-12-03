@@ -191,7 +191,7 @@ function LimitField({ limit, onChange }: { limit: number; onChange: (limit: numb
               onChange(l);
             }}
           >
-            {formatBytes(l).replace(',0', '')}
+            {formatBytes(l)}
           </button>
         ))}
         <button type="button" role="radio" aria-checked={custom} className="ficha" onClick={() => setCustom(true)}>
