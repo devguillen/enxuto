@@ -27,7 +27,7 @@ export type QuarterTurns = 0 | 1 | 2 | 3;
 export type PageContent =
   | { kind: 'jpeg'; bytes: Uint8Array; width: number; height: number; turns?: QuarterTurns }
   | { kind: 'png'; bytes: Uint8Array; width: number; height: number; turns?: QuarterTurns }
-  | { kind: 'bilevel'; bits: Uint8Array; width: number; height: number }
+  | { kind: 'bilevel'; bits: Uint8Array; width: number; height: number; deflated?: Uint8Array }
   | { kind: 'pdf'; source: Uint8Array; pageIndex: number; turns?: QuarterTurns };
 
 export interface OutputItem {
@@ -170,7 +170,7 @@ async function drawItem(
     ref = (await doc.embedPng(content.bytes)).ref;
     turns = content.turns ?? 0;
   } else {
-    ref = embedBilevel(doc, content.bits, content.width, content.height);
+    ref = embedBilevel(doc, content.deflated ?? zlibSync(content.bits, { level: 9 }), content.width, content.height);
   }
   const name = page.node.newXObject('Im', ref);
   page.pushOperators(pushGraphicsState(), concatTransformationMatrix(...unitSquareMatrix(rect, turns)), drawObject(name), popGraphicsState());
@@ -207,8 +207,7 @@ function rotatedOrigin(r: Rect, turns: number): { x: number; y: number } {
   }
 }
 
-function embedBilevel(doc: PDFDocument, bits: Uint8Array, width: number, height: number): PDFRef {
-  const compressed = zlibSync(bits, { level: 9 });
+function embedBilevel(doc: PDFDocument, compressed: Uint8Array, width: number, height: number): PDFRef {
   const dict = doc.context.obj({
     Type: 'XObject',
     Subtype: 'Image',
@@ -229,7 +228,7 @@ export function contentBytes(content: PageContent): number {
     case 'png':
       return content.bytes.length;
     case 'bilevel':
-      return zlibSync(content.bits, { level: 9 }).length;
+      return (content.deflated ?? zlibSync(content.bits, { level: 9 })).length;
     case 'pdf':
       return 0;
   }
