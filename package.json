@@ -1,0 +1,16 @@
+{
+  "name": "enxuto",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Seus documentos no tamanho que o site pede: junte, endireite e comprima fotos e PDFs sem enviar nada para a internet.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  }
+}
