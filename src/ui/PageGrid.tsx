@@ -78,7 +78,7 @@ export function PageGrid({ pages, sources, settings, onMove, onRotate, onEdit, o
             <button
               type="button"
               onClick={onAdd}
-              className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-kraft/70 font-semibold text-kraft-escuro transition-colors hover:border-kraft hover:bg-kraft/10"
+              className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-kraft/70 font-semibold text-kraft-texto transition-colors hover:border-kraft hover:bg-kraft/10"
             >
               <Plus width="1.6em" height="1.6em" />
               Adicionar páginas
@@ -111,13 +111,15 @@ function PageCard({
   const spec = specOf(page, settings);
   const thumb = useThumbnail(spec, source, page.pageIndex);
   const odd = page.turns % 2 === 1;
-  const label = `Página ${number}${source ? `, ${source.name}${source.pageCount > 1 ? ` página ${page.pageIndex + 1}` : ''}` : ''}`;
+  const label = `Página ${number}${page.autoCropped ? ', endireitada' : ''}${
+    source ? `, ${source.name}${source.pageCount > 1 ? ` página ${page.pageIndex + 1}` : ''}` : ''
+  }`;
 
   return (
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition, zIndex: isDragging ? 10 : undefined }}
-      className="group"
+      className="group relative"
     >
       <div
         {...attributes}
@@ -143,15 +145,22 @@ function PageCard({
         ) : (
           <div className="absolute inset-0 animate-pulse bg-linha/50 motion-reduce:animate-none" />
         )}
-        <span className="absolute top-2 left-2 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-tinta px-1.5 text-xs font-bold text-papel">
-          {number}
-        </span>
-        {page.autoCropped && (
-          <span className="absolute right-1.5 bottom-1.5 rounded-full bg-kraft px-1.5 py-px text-[0.66rem] font-bold text-[#2b1d08] sm:right-2 sm:bottom-2 sm:px-2 sm:py-0.5 sm:text-[0.72rem]">
-            Endireitada
-          </span>
-        )}
       </div>
+      {/* Selos ficam fora da área arrastável: o nome dela, para leitores de tela, já diz tudo isso. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-2 left-2 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-tinta px-1.5 text-xs font-bold text-papel"
+      >
+        {number}
+      </span>
+      {page.autoCropped && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-1.5 bottom-12 rounded-full bg-kraft px-1.5 py-px text-[0.66rem] font-bold text-[#2b1d08] sm:right-2 sm:px-2 sm:py-0.5 sm:text-[0.72rem]"
+        >
+          Endireitada
+        </span>
+      )}
       <div className="mt-1 flex items-center justify-center">
         <div className="flex items-center">
           <ToolButton label={`Girar a página ${number} para a esquerda`} onClick={() => onRotate(page.id, -1)}>

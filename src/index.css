@@ -22,6 +22,7 @@
   --color-kraft: var(--kraft);
   --color-kraft-escuro: var(--kraft-escuro);
   --color-kraft-claro: var(--kraft-claro);
+  --color-kraft-texto: var(--kraft-texto);
   --color-caneta: var(--caneta);
   --color-caneta-forte: var(--caneta-forte);
   --color-caneta-fundo: var(--caneta-fundo);
@@ -43,6 +44,7 @@
   --kraft: #c99a5b;
   --kraft-escuro: #a97b3e;
   --kraft-claro: #dcb47e;
+  --kraft-texto: #7a5523;
   --caneta: #2448d8;
   --caneta-forte: #1a37ad;
   --caneta-fundo: #e7ecff;
@@ -63,6 +65,7 @@
     --kraft: #a87e45;
     --kraft-escuro: #8a6431;
     --kraft-claro: #bf975c;
+    --kraft-texto: #d9b47c;
     --caneta: #7d97ff;
     --caneta-forte: #a4b6ff;
     --caneta-fundo: #27304f;
