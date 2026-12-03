@@ -8,6 +8,7 @@ import { buildPdf, type Layout, type OutputItem, type PageContent, type QuarterT
 import type { Physical } from '../core/paper';
 import { luminance, rotateRaster, type Raster } from '../core/raster';
 import { warpPerspective } from '../core/warp';
+import { MAX_BASE } from './constants';
 import { Lru } from './lru';
 import type { PageSpec } from './types';
 
@@ -17,8 +18,6 @@ import type { PageSpec } from './types';
  * A tela continua respondendo enquanto uma foto de 12 MP é processada.
  */
 
-/** Lado maior da imagem de base: uma A4 a 300 dpi. */
-export const MAX_BASE = 3508;
 
 type PdfPageProvider = (sourceId: string, pageIndex: number, maxSide: number) => Promise<ImageBitmap>;
 
