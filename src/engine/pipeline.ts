@@ -1,6 +1,6 @@
 import { estimateLegibility, fitToBudget, LEVELS, type Legibility } from '../core/budget';
 import type { ColorMode } from '../core/filters';
-import { rectifiedSize } from '../core/geometry';
+import { rectifiedSizeIn } from '../core/geometry';
 import { sizeForFormat } from '../core/paper';
 import { PDF_OVERHEAD } from '../core/pdf';
 import type { PlanItem } from './worker';
@@ -43,7 +43,7 @@ export function colorOf(page: Page, settings: Settings): ColorMode {
 
 export function cropSizeOf(page: Page): { width: number; height: number } | null {
   if (!page.crop) return null;
-  const size = rectifiedSize(page.crop);
+  const size = rectifiedSizeIn(page.crop, page.width, page.height);
   return page.physical ? sizeForFormat(size.width, size.height, page.physical) : size;
 }
 

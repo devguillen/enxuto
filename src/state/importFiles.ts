@@ -1,4 +1,4 @@
-import { rectifiedSize } from '../core/geometry';
+import { rectifiedSizeIn } from '../core/geometry';
 import { snapToKnownFormat } from '../core/paper';
 import { jpegOrientation, orientationToQuarterTurns, sniff, type FileKind } from '../core/sniff';
 import { getEngine } from '../engine/client';
@@ -92,7 +92,7 @@ async function importOne(file: File, options: ImportOptions, result: ImportResul
   if (options.autoScan && (kind === 'jpeg' || kind === 'webp')) {
     const found = await engine.detect(`${id}#0`).catch(() => null);
     if (found && found.confidence >= AUTO_SCAN_CONFIDENCE) {
-      const size = rectifiedSize(found.quad);
+      const size = rectifiedSizeIn(found.quad, width, height);
       page.crop = found.quad;
       page.physical = snapToKnownFormat(size.width, size.height);
       page.autoCropped = true;
