@@ -9,16 +9,16 @@
 export const KB = 1000;
 export const MB = 1000 * KB;
 
-const decimal = (digits: number) =>
-  new Intl.NumberFormat('pt-BR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const decimal = (digits: number) => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: digits });
 
-/** "980 bytes", "512 KB", "1,84 MB". */
+/** "980 bytes", "512 KB", "1,84 MB", "2 MB" (sem zeros sobrando). */
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes < 0) return '—';
   if (bytes < KB) return `${Math.round(bytes)} ${bytes === 1 ? 'byte' : 'bytes'}`;
   if (bytes < MB) {
     const kb = bytes / KB;
-    return `${decimal(kb < 10 ? 1 : 0).format(kb)} KB`;
+    // 999.600 bytes arredondaria para "1.000 KB": melhor mostrar "1 MB".
+    if (Math.round(kb) < 1000) return `${decimal(kb < 10 ? 1 : 0).format(kb)} KB`;
   }
   const mb = bytes / MB;
   return `${decimal(mb < 10 ? 2 : 1).format(mb)} MB`;
