@@ -108,6 +108,81 @@ export function rectifiedSize(quad: Quad): { width: number; height: number } {
   };
 }
 
+/**
+ * Proporção real (largura ÷ altura) de um retângulo fotografado em perspectiva.
+ *
+ * Pegar o maior lado de cada par não basta: numa foto inclinada, uma folha A4
+ * vira quase um quadrado. O método de Zhang e He ("Whiteboard scanning and
+ * image enhancement", 2007) estima a distância focal da câmera a partir dos
+ * próprios cantos, supondo o centro óptico no meio da foto, e com ela desfaz
+ * a perspectiva. Quando dois lados são paralelos na foto a focal não pode ser
+ * estimada, e a razão vem direto dos vetores, sem perspectiva.
+ */
+export function estimateAspect(quad: Quad, imageWidth: number, imageHeight: number): number {
+  const u0 = imageWidth / 2;
+  const v0 = imageHeight / 2;
+  const [tl, tr, br, bl] = quad;
+  const m1 = [tl.x, tl.y, 1];
+  const m2 = [tr.x, tr.y, 1];
+  const m3 = [bl.x, bl.y, 1];
+  const m4 = [br.x, br.y, 1];
+  const crossV = (a: number[], b: number[]) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const m14 = crossV(m1, m4);
+  const k2 = dot(m14, m3) / dot(crossV(m2, m4), m3);
+  const k3 = dot(m14, m2) / dot(crossV(m3, m4), m2);
+  const n2 = [k2 * m2[0] - m1[0], k2 * m2[1] - m1[1], k2 * m2[2] - m1[2]];
+  const n3 = [k3 * m3[0] - m1[0], k3 * m3[1] - m1[1], k3 * m3[2] - m1[2]];
+
+  if (!Number.isFinite(k2) || !Number.isFinite(k3)) {
+    const { width, height } = rectifiedSize(quad);
+    return width / height;
+  }
+
+  // Focal típica da câmera principal de um celular: ~0,6 da diagonal da foto
+  // (equivale a 26 mm). Usada quando dois lados são paralelos na foto (a focal
+  // não pode ser medida) ou quando a medida sai absurda por causa de ruído.
+  const diagonal = Math.hypot(imageWidth, imageHeight);
+  const typical = (0.6 * diagonal) ** 2;
+  const nz = n2[2] * n3[2];
+  let f2 = typical;
+  if (Math.abs(nz) > 1e-12) {
+    const measured =
+      -(
+        n2[0] * n3[0] -
+        (n2[0] * n3[2] + n2[2] * n3[0]) * u0 +
+        nz * u0 * u0 +
+        (n2[1] * n3[1] - (n2[1] * n3[2] + n2[2] * n3[1]) * v0 + nz * v0 * v0)
+      ) / nz;
+    const f = Math.sqrt(measured);
+    if (measured > 0 && f > 0.25 * diagonal && f < 3 * diagonal) f2 = measured;
+  }
+
+  // n·(A⁻ᵀA⁻¹)·n, com A a matriz da câmera (focal f, centro u0, v0).
+  const metric = (n: number[]) => {
+    const x = n[0] - u0 * n[2];
+    const y = n[1] - v0 * n[2];
+    return (x * x + y * y) / f2 + n[2] * n[2];
+  };
+  const ratio = Math.sqrt(metric(n2) / metric(n3));
+  if (Number.isFinite(ratio) && ratio > 0) return ratio;
+  const { width, height } = rectifiedSize(quad);
+  return width / height;
+}
+
+/**
+ * Tamanho do documento endireitado, com a proporção corrigida pela
+ * perspectiva. A altura é a do maior lado vertical; a largura sai da proporção.
+ */
+export function rectifiedSizeIn(quad: Quad, imageWidth: number, imageHeight: number): { width: number; height: number } {
+  const naive = rectifiedSize(quad);
+  const aspect = estimateAspect(quad, imageWidth, imageHeight);
+  // Mantém a área do recorte (nem aumenta nem perde resolução) com a proporção certa.
+  const area = naive.width * naive.height;
+  const height = Math.sqrt(area / aspect);
+  return { width: Math.round(height * aspect), height: Math.round(height) };
+}
+
 /** Envoltória convexa (cadeia monótona de Andrew), sentido anti-horário. */
 export function convexHull(points: readonly Point[]): Point[] {
   const pts = [...points].sort((a, b) => a.x - b.x || a.y - b.y);
