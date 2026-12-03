@@ -73,6 +73,8 @@ export interface Result {
   fileName: string;
   legibility: Legibility;
   dpi: number | null;
+  /** A nitidez está limitada pela resolução da própria foto, não pela compressão. */
+  limitedBySource: boolean;
   /** Imagens exatamente como foram para o arquivo, para conferir antes de baixar. */
   previews: Blob[];
   elapsedMs: number;

@@ -124,7 +124,8 @@ async function runPdf({ engine, sources, pages, settings, signal, onProgress }: 
     const out = await engine.assemblePdf(lossless as PlanItem[], layout, title);
     check(signal);
     if (out.bytes.length <= limit) {
-      return finish(out.bytes, await fillPreviews(out.previews), true, true, 'otima', null, 1);
+      const original: Worst = { grade: 'otima', dpi: null, limitedBySource: false };
+      return finish(out.bytes, await fillPreviews(out.previews), true, true, original, 1);
     }
   }
 
@@ -171,10 +172,10 @@ async function runPdf({ engine, sources, pages, settings, signal, onProgress }: 
     const out = await engine.assemblePdf(plan, layout, title);
     check(signal);
     if (out.bytes.length <= limit || level === LEVELS.length - 1) {
-      const { grade, dpi } = worstLegibility(pages, specs, plan, level, settings);
+      const worst = worstLegibility(pages, specs, plan, level, settings);
       const previews = await fillPreviews(out.previews);
       const untouched = plan.every((p) => p.type !== 'encoded');
-      return finish(out.bytes, previews, out.bytes.length <= limit, untouched, grade, dpi, attempt);
+      return finish(out.bytes, previews, out.bytes.length <= limit, untouched, worst, attempt);
     }
     level++;
   }
@@ -188,8 +189,7 @@ async function runPdf({ engine, sources, pages, settings, signal, onProgress }: 
     previews: Blob[],
     fits: boolean,
     isLossless: boolean,
-    legibility: Legibility,
-    dpi: number | null,
+    worst: Worst,
     attempts: number,
   ): Result {
     return {
@@ -199,8 +199,9 @@ async function runPdf({ engine, sources, pages, settings, signal, onProgress }: 
       lossless: isLossless,
       mime: 'application/pdf',
       fileName,
-      legibility,
-      dpi,
+      legibility: worst.grade,
+      dpi: worst.dpi,
+      limitedBySource: worst.limitedBySource,
       previews,
       elapsedMs: performance.now() - started,
       attempts,
@@ -208,20 +209,21 @@ async function runPdf({ engine, sources, pages, settings, signal, onProgress }: 
   }
 }
 
-function worstLegibility(
-  pages: Page[],
-  specs: PageSpec[],
-  plan: PlanItem[],
-  level: number,
-  settings: Settings,
-): { grade: Legibility; dpi: number | null } {
+interface Worst {
+  grade: Legibility;
+  dpi: number | null;
+  limitedBySource: boolean;
+}
+
+function worstLegibility(pages: Page[], specs: PageSpec[], plan: PlanItem[], level: number, settings: Settings): Worst {
   const order: Legibility[] = ['otima', 'boa', 'razoavel', 'baixa'];
-  let worst: { grade: Legibility; dpi: number | null } = { grade: 'otima', dpi: null };
+  let worst: Worst = { grade: 'otima', dpi: null, limitedBySource: false };
   pages.forEach((page, i) => {
     if (plan[i].type !== 'encoded') return;
     const { maxSide, quality } = LEVELS[level];
     const native = Math.max(specs[i].cropSize?.width ?? page.width, specs[i].cropSize?.height ?? page.height);
     const px = Math.min(maxSide, native);
+    const limitedBySource = native <= maxSide && quality >= 0.7;
     const mm = page.physical
       ? Math.max(page.physical.widthMm, page.physical.heightMm)
       : settings.page === 'a4'
@@ -230,7 +232,7 @@ function worstLegibility(
     const est = estimateLegibility(px, mm, quality, specs[i].color === 'bw');
     const worse = order.indexOf(est.grade) > order.indexOf(worst.grade);
     const sameButLowerDpi = est.grade === worst.grade && (est.dpi ?? Infinity) < (worst.dpi ?? Infinity);
-    if (worse || sameButLowerDpi) worst = est;
+    if (worse || sameButLowerDpi) worst = { ...est, limitedBySource };
   });
   return worst;
 }
@@ -242,7 +244,7 @@ async function runJpeg({ engine, sources, pages, settings, signal, onProgress }:
   let fits = true;
   let attempts = 0;
   const order: Legibility[] = ['otima', 'boa', 'razoavel', 'baixa'];
-  let worst: { grade: Legibility; dpi: number | null } = { grade: 'otima', dpi: null };
+  let worst: Worst = { grade: 'otima', dpi: null, limitedBySource: false };
 
   // Cada imagem precisa caber sozinha no limite (é assim que os sites pedem fotos).
   const originals: (Uint8Array | null)[] = [];
@@ -270,7 +272,9 @@ async function runJpeg({ engine, sources, pages, settings, signal, onProgress }:
     const mm = page.physical ? Math.max(page.physical.widthMm, page.physical.heightMm) : null;
     const { maxSide, quality } = LEVELS[r.index];
     const est = estimateLegibility(Math.min(maxSide, native), mm, quality, false);
-    if (order.indexOf(est.grade) > order.indexOf(worst.grade)) worst = est;
+    if (order.indexOf(est.grade) > order.indexOf(worst.grade)) {
+      worst = { ...est, limitedBySource: native <= maxSide && quality >= 0.7 };
+    }
   }
 
   onProgress?.({ stage: 'assembling', done: 0, total: 1 });
@@ -297,6 +301,7 @@ async function runJpeg({ engine, sources, pages, settings, signal, onProgress }:
     fileName: single ? names[0] : `${title}.zip`,
     legibility: worst.grade,
     dpi: worst.dpi,
+    limitedBySource: worst.limitedBySource,
     previews,
     elapsedMs: performance.now() - started,
     attempts,

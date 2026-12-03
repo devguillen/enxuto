@@ -67,11 +67,7 @@ export function FitMeter({ processing, limit, multiple }: { processing: Processi
             : `Cabe, com ${formatBytes(diff)} de folga`
           : `Passou ${formatBytes(diff)} do limite`}
       </p>
-      <p className="mt-0.5 text-sm text-suave">
-        {result.lossless
-          ? 'Igual ao original: nada foi recomprimido'
-          : `${LEGIBILITY_TEXT[result.legibility]}${result.dpi ? ` (cerca de ${result.dpi} dpi)` : ''}`}
-      </p>
+      <p className="mt-0.5 text-sm text-suave">{legibilityText(result)}</p>
       {working && (
         <p className="mt-2 text-sm font-medium text-caneta-forte">
           {processing.progress ? STAGE_TEXT[processing.progress.stage] : 'Atualizando'}…
@@ -79,6 +75,16 @@ export function FitMeter({ processing, limit, multiple }: { processing: Processi
       )}
     </div>
   );
+}
+
+function legibilityText(result: Result): string {
+  if (result.lossless) return 'Igual ao original: nada foi recomprimido';
+  const dpi = result.dpi ? ` (cerca de ${result.dpi} dpi)` : '';
+  // Se a própria foto tem pouca resolução, comprimir menos não ajudaria: o conselho é outro.
+  if (result.limitedBySource && (result.legibility === 'razoavel' || result.legibility === 'baixa')) {
+    return `Sem perda na compressão, mas a foto tem pouca resolução${dpi}. Para letras mais nítidas, fotografe mais de perto.`;
+  }
+  return `${LEGIBILITY_TEXT[result.legibility]}${dpi}`;
 }
 
 function Bar({ fraction, working, over = false }: { fraction: number; working: boolean; over?: boolean }) {
