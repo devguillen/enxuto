@@ -1,2 +1,239 @@
 @import '@fontsource-variable/atkinson-hyperlegible-next';
 @import 'tailwindcss';
+
+/*
+ * Enxuto: a mesa do escritório, o envelope pardo e o carimbo do cartório.
+ *
+ * A fonte é a Atkinson Hyperlegible, desenhada para ser lida por quem enxerga
+ * mal. Faz sentido num app cujo trabalho é encolher documentos sem deixá-los
+ * ilegíveis.
+ */
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme {
+  --font-sans: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-mesa: var(--mesa);
+  --color-papel: var(--papel);
+  --color-tinta: var(--tinta);
+  --color-suave: var(--suave);
+  --color-linha: var(--linha);
+  --color-kraft: var(--kraft);
+  --color-kraft-escuro: var(--kraft-escuro);
+  --color-kraft-claro: var(--kraft-claro);
+  --color-caneta: var(--caneta);
+  --color-caneta-forte: var(--caneta-forte);
+  --color-caneta-fundo: var(--caneta-fundo);
+  --color-carimbo: var(--carimbo);
+  --color-carimbo-fundo: var(--carimbo-fundo);
+  --color-erro: var(--erro);
+  --color-erro-fundo: var(--erro-fundo);
+
+  --shadow-folha: 0 1px 1px rgb(20 24 30 / 0.06), 0 2px 6px -1px rgb(20 24 30 / 0.12);
+  --shadow-folha-alta: 0 2px 4px rgb(20 24 30 / 0.08), 0 18px 40px -12px rgb(20 24 30 / 0.35);
+}
+
+:root {
+  --mesa: #e8ebee;
+  --papel: #ffffff;
+  --tinta: #16181c;
+  --suave: #5b616b;
+  --linha: #d6dbe1;
+  --kraft: #c99a5b;
+  --kraft-escuro: #a97b3e;
+  --kraft-claro: #dcb47e;
+  --caneta: #2448d8;
+  --caneta-forte: #1a37ad;
+  --caneta-fundo: #e7ecff;
+  --carimbo: #6b3fb5;
+  --carimbo-fundo: #f1ebfb;
+  --erro: #b8321f;
+  --erro-fundo: #fceae6;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mesa: #1b1e23;
+    --papel: #262a31;
+    --tinta: #eceef1;
+    --suave: #a3aab5;
+    --linha: #3a4049;
+    --kraft: #a87e45;
+    --kraft-escuro: #8a6431;
+    --kraft-claro: #bf975c;
+    --caneta: #7d97ff;
+    --caneta-forte: #a4b6ff;
+    --caneta-fundo: #27304f;
+    --carimbo: #b597ee;
+    --carimbo-fundo: #342a4a;
+    --erro: #ff8a75;
+    --erro-fundo: #4a2620;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--mesa);
+    color: var(--tinta);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: 'tnum' 1;
+    min-height: 100dvh;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--caneta);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--caneta-fundo);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .folha {
+    background: var(--papel);
+    border-radius: 6px;
+    box-shadow: var(--shadow-folha);
+  }
+
+  /* Botões */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding-inline: 1.1rem;
+    border-radius: 999px;
+    font-weight: 650;
+    font-size: 0.98rem;
+    white-space: nowrap;
+    transition:
+      background-color 120ms,
+      color 120ms,
+      box-shadow 120ms;
+  }
+  .btn-primario {
+    background: var(--caneta);
+    color: white;
+  }
+  .btn-primario:hover {
+    background: var(--caneta-forte);
+  }
+  @media (prefers-color-scheme: dark) {
+    .btn-primario {
+      color: #0f1530;
+    }
+  }
+  .btn-contorno {
+    box-shadow: inset 0 0 0 1.5px var(--linha);
+    color: var(--tinta);
+  }
+  .btn-contorno:hover {
+    box-shadow: inset 0 0 0 1.5px var(--suave);
+  }
+  .btn-leve {
+    color: var(--tinta);
+  }
+  .btn-leve:hover {
+    background: color-mix(in srgb, var(--tinta) 7%, transparent);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+  }
+
+  /* Botões de escolha (segmentado e fichas) */
+  .ficha {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.25rem;
+    padding-inline: 0.85rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1.5px var(--linha);
+    color: var(--tinta);
+    transition:
+      background-color 120ms,
+      box-shadow 120ms;
+  }
+  .ficha:hover {
+    box-shadow: inset 0 0 0 1.5px var(--suave);
+  }
+  .ficha[aria-pressed='true'],
+  .ficha[aria-checked='true'] {
+    background: var(--caneta-fundo);
+    box-shadow: inset 0 0 0 1.5px var(--caneta);
+    color: var(--caneta-forte);
+  }
+
+  .campo {
+    height: 2.75rem;
+    width: 100%;
+    border-radius: 10px;
+    padding-inline: 0.85rem;
+    background: var(--papel);
+    box-shadow: inset 0 0 0 1.5px var(--linha);
+    color: var(--tinta);
+    font-size: 1rem;
+  }
+  .campo:hover {
+    box-shadow: inset 0 0 0 1.5px var(--suave);
+  }
+  .campo:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--caneta);
+  }
+
+  .rotulo {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 650;
+    color: var(--suave);
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* O carimbo do cartório: aparece quando o arquivo cabe no limite. */
+.carimbo {
+  color: var(--carimbo);
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  padding: 0.1rem 0.7rem 0.15rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transform: rotate(-8deg);
+  mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgb(0 0 0 / 0.75) 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carimbo[data-novo='true'] {
+    animation: carimbar 420ms cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+  }
+  @keyframes carimbar {
+    0% {
+      opacity: 0;
+      transform: rotate(-8deg) scale(1.9);
+    }
+    60% {
+      opacity: 1;
+      transform: rotate(-8deg) scale(0.94);
+    }
+    100% {
+      transform: rotate(-8deg) scale(1);
+    }
+  }
+}
