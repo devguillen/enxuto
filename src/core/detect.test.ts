@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { detectDocument, otsu } from './detect';
+import { detectDocument, otsu, refineQuad } from './detect';
+import { luminance } from './raster';
 import { applyHomography, fullQuad, solveHomography, type Quad } from './geometry';
 import { createRaster, type Raster } from './raster';
 
@@ -51,7 +52,7 @@ describe('detectDocument', () => {
     const found = detectDocument(photo(quad));
     expect(found).not.toBeNull();
     expect(found!.confidence).toBeGreaterThan(0.9);
-    expectCornersNear(found!.quad, quad, 12);
+    expectCornersNear(found!.quad, quad, 3);
   });
 
   it('acha uma folha fotografada de lado (em perspectiva) e girada', () => {
@@ -64,7 +65,7 @@ describe('detectDocument', () => {
     const found = detectDocument(photo(quad, 800, 600, 7));
     expect(found).not.toBeNull();
     expect(found!.confidence).toBeGreaterThan(0.9);
-    expectCornersNear(found!.quad, quad, 14);
+    expectCornersNear(found!.quad, quad, 3);
   });
 
   it('acha um documento escuro sobre fundo claro', () => {
@@ -76,7 +77,7 @@ describe('detectDocument', () => {
     ];
     const found = detectDocument(photo(quad, 600, 480, 3, [235, 235, 238], [60, 70, 110]));
     expect(found).not.toBeNull();
-    expectCornersNear(found!.quad, quad, 14);
+    expectCornersNear(found!.quad, quad, 3);
   });
 
   it('não inventa folha numa imagem sem documento (só a mesa)', () => {
@@ -99,6 +100,34 @@ describe('detectDocument', () => {
     for (let y = 40; y < 360; y += 12) page.data.fill(20, (y * 300 + 30) * 4, (y * 300 + 270) * 4);
     const found = detectDocument(page);
     expect(found === null || found.confidence < 0.9).toBe(true);
+  });
+});
+
+describe('refineQuad', () => {
+  const truth: Quad = [
+    { x: 230, y: 90 },
+    { x: 560, y: 40 },
+    { x: 610, y: 520 },
+    { x: 170, y: 560 },
+  ];
+  const img = photo(truth, 800, 600, 11);
+
+  it('leva cantos aproximados (6 px de erro) para a borda real, com precisão de fração de pixel', () => {
+    const rough = truth.map((p, i) => ({ x: p.x + [6, -5, 4, -6][i], y: p.y + [-5, 6, 5, -4][i] })) as Quad;
+    const refined = refineQuad(luminance(img), 800, 600, rough);
+    expect(refined).not.toBeNull();
+    expectCornersNear(refined!, truth, 1.5);
+  });
+
+  it('ignora um dedo segurando a folha na borda', () => {
+    const withFinger = photo(truth, 800, 600, 11);
+    // "Dedo": mancha escura atravessando a borda de baixo.
+    for (let y = 520; y < 600; y++) {
+      for (let x = 360; x < 420; x++) withFinger.data.set([150, 110, 90, 255], (y * 800 + x) * 4);
+    }
+    const refined = refineQuad(luminance(withFinger), 800, 600, truth);
+    expect(refined).not.toBeNull();
+    expectCornersNear(refined!, truth, 2);
   });
 });
 
