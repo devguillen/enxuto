@@ -234,5 +234,4 @@ export function contentBytes(content: PageContent): number {
   }
 }
 
-/** Estrutura do PDF além das imagens (catálogo, páginas, dicionários). Medido nos testes, com folga. */
-export const PDF_OVERHEAD = { base: 1600, perPage: 700 };
+export { PDF_OVERHEAD } from './pdfOverhead';

@@ -2,7 +2,7 @@ import { estimateLegibility, fitToBudget, LEVELS, type Legibility } from '../cor
 import type { ColorMode } from '../core/filters';
 import { rectifiedSizeIn } from '../core/geometry';
 import { sizeForFormat } from '../core/paper';
-import { PDF_OVERHEAD } from '../core/pdf';
+import { PDF_OVERHEAD } from '../core/pdfOverhead';
 import type { PlanItem } from './worker';
 import type { Page, PageSpec, Progress, QuarterTurns, Result, Settings, SourceFile } from './types';
 
