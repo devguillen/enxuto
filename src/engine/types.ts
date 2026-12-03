@@ -17,8 +17,8 @@ export interface SourceFile {
   exifTurns: QuarterTurns | null;
   /** Senha de PDF protegido, quando a pessoa digitou. */
   password?: string;
-  /** PDF protegido: dá para ler com a senha, mas não copiar as páginas sem perda. */
-  encrypted?: boolean;
+  /** As páginas do PDF podem ser copiadas sem perda (falso para PDF com senha). */
+  copyable: boolean;
 }
 
 /** Uma página do resultado: uma foto, ou uma página de um PDF. */

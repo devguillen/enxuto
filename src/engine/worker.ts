@@ -3,6 +3,7 @@ import { zipSync, zlibSync } from 'fflate';
 import { LEVELS } from '../core/budget';
 import { detectDocument, type Detection } from '../core/detect';
 import { binarize, enhance, packBits, toGrayRaster } from '../core/filters';
+import { PDFDocument } from 'pdf-lib';
 import { buildPdf, type Layout, type OutputItem, type PageContent, type QuarterTurns } from '../core/pdf';
 import type { Physical } from '../core/paper';
 import { luminance, rotateRaster, type Raster } from '../core/raster';
@@ -224,8 +225,15 @@ const api = {
     return { width: base.width, height: base.height };
   },
 
-  addPdf(sourceId: string, bytes: Uint8Array) {
+  /** Guarda o PDF e diz se as páginas podem ser copiadas sem perda (não pode se tiver senha). */
+  async addPdf(sourceId: string, bytes: Uint8Array): Promise<{ copyable: boolean }> {
     sources.set(sourceId, { kind: 'pdf', bytes, mime: 'application/pdf' });
+    try {
+      await PDFDocument.load(bytes, { updateMetadata: false });
+      return { copyable: true };
+    } catch {
+      return { copyable: false };
+    }
   },
 
   forget(sourceId: string) {
