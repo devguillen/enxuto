@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LEVELS } from '../core/budget';
 import { PDF_OVERHEAD } from '../core/pdf';
-import { losslessItem, run, type Engine } from './pipeline';
+import { colorOf, losslessItem, run, type Engine } from './pipeline';
 import type { Page, PageSpec, Settings, SourceFile } from './types';
 import type { PlanItem } from './worker';
 
@@ -182,6 +182,19 @@ describe('run (JPG)', () => {
     expect(r.fileName).toBe('rg frente e verso.zip');
     expect(r.size).toBeLessThanOrEqual(300_000);
     expect(r.fits).toBe(true);
+  });
+});
+
+describe('colorOf', () => {
+  it('a escolha da página vence; senão vale a geral', () => {
+    expect(colorOf(page('a', { color: 'gray' }), settings({ color: 'bw' }))).toBe('gray');
+    expect(colorOf(page('a'), settings({ color: 'bw' }))).toBe('bw');
+  });
+
+  it('foto endireitada automaticamente ganha realce quando a escolha geral é "como está"', () => {
+    expect(colorOf(page('a', { autoCropped: true }), settings({ color: 'original' }))).toBe('enhance');
+    expect(colorOf(page('a', { autoCropped: true }), settings({ color: 'bw' }))).toBe('bw');
+    expect(colorOf(page('a', { autoCropped: true, color: 'original' }), settings())).toBe('original');
   });
 });
 

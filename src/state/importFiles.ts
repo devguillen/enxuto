@@ -96,7 +96,6 @@ async function importOne(file: File, options: ImportOptions, result: ImportResul
       page.crop = found.quad;
       page.physical = snapToKnownFormat(size.width, size.height);
       page.autoCropped = true;
-      page.color = 'enhance';
     }
   }
 

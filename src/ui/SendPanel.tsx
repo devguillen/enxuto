@@ -9,7 +9,7 @@ import type { Processing } from './useProcessing';
 const LIMITS = [200 * KB, 500 * KB, 1 * MB, 2 * MB, 5 * MB, 10 * MB];
 
 const COLORS: { value: ColorMode; label: string; hint: string }[] = [
-  { value: 'original', label: 'Como está', hint: 'Mantém as cores da foto ou do PDF.' },
+  { value: 'original', label: 'Como está', hint: 'Mantém as cores. Fotos de documentos endireitadas ganham realce automático.' },
   { value: 'enhance', label: 'Realçado', hint: 'Tira sombra e amarelado: o papel fica branco e o texto escuro.' },
   { value: 'gray', label: 'Cinza', hint: 'Realçado e em tons de cinza. Fica um pouco menor.' },
   { value: 'bw', label: 'Preto e branco', hint: 'O texto fica mais nítido e o arquivo, muito menor. Ótimo para documentos só de texto.' },

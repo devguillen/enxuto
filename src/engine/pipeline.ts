@@ -37,8 +37,15 @@ export class AbortedError extends Error {
   override name = 'AbortedError';
 }
 
+/**
+ * Cor efetiva da página: a escolha da própria página, se houver; senão a geral.
+ * Foto de documento endireitada ganha realce quando a escolha geral é "como
+ * está" (uma foto de folha quase nunca deve sair com a sombra e o amarelado).
+ */
 export function colorOf(page: Page, settings: Settings): ColorMode {
-  return page.color ?? settings.color;
+  if (page.color) return page.color;
+  if (settings.color === 'original' && page.autoCropped) return 'enhance';
+  return settings.color;
 }
 
 export function cropSizeOf(page: Page): { width: number; height: number } | null {
