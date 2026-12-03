@@ -6,6 +6,7 @@ import { Envelope, useFilePickers } from './ui/Envelope';
 import { Download, Lock } from './ui/icons';
 import { PageGrid } from './ui/PageGrid';
 import { PasswordDialog } from './ui/PasswordDialog';
+import { ScanEditor } from './ui/ScanEditor';
 import { SendPanel } from './ui/SendPanel';
 import { Toast, useToast } from './ui/Toast';
 import { useProcessing } from './ui/useProcessing';
@@ -23,7 +24,7 @@ export default function App() {
   const [dragging, setDragging] = useState(false);
   const [importing, setImporting] = useState<{ done: number; total: number } | null>(null);
   const [password, setPassword] = useState<PasswordRequest | null>(null);
-  const [, setEditing] = useState<string | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
   const [, setPreviewing] = useState(false);
 
   useEffect(() => saveSettings(state.settings), [state.settings]);
@@ -230,6 +231,25 @@ export default function App() {
           <p className="rounded-2xl bg-papel px-6 py-4 text-lg font-bold shadow-folha-alta">Solte para adicionar as páginas</p>
         </div>
       )}
+
+      {editing &&
+        (() => {
+          const index = state.pages.findIndex((p) => p.id === editing);
+          const page = state.pages[index];
+          if (!page) return null;
+          return (
+            <ScanEditor
+              page={page}
+              number={index + 1}
+              settings={state.settings}
+              onClose={() => setEditing(null)}
+              onApply={(r) => {
+                dispatch({ type: 'crop', id: page.id, crop: r.crop, physical: r.physical, auto: false, color: r.color, turns: r.turns });
+                setEditing(null);
+              }}
+            />
+          );
+        })()}
 
       {password && (
         <PasswordDialog

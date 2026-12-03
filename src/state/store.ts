@@ -16,7 +16,15 @@ export type Action =
   | { type: 'restore'; page: Page; index: number }
   | { type: 'move'; from: number; to: number }
   | { type: 'rotate'; id: string; by: 1 | -1 }
-  | { type: 'crop'; id: string; crop: Quad | null; physical: Physical | null; auto: boolean; color?: ColorMode | null }
+  | {
+      type: 'crop';
+      id: string;
+      crop: Quad | null;
+      physical: Physical | null;
+      auto: boolean;
+      color?: ColorMode | null;
+      turns?: QuarterTurns;
+    }
   | { type: 'page-color'; id: string; color: ColorMode | null }
   | { type: 'settings'; patch: Partial<Settings> }
   | { type: 'clear' };
@@ -97,6 +105,7 @@ export function reducer(state: State, action: Action): State {
         physical: action.physical,
         autoCropped: action.auto,
         color: action.color === undefined ? p.color : action.color,
+        turns: action.turns ?? p.turns,
       }));
     case 'page-color':
       return mapPage(state, action.id, (p) => ({ ...p, color: action.color }));
