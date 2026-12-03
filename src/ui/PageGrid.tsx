@@ -119,49 +119,51 @@ function PageCard({
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition, zIndex: isDragging ? 10 : undefined }}
-      className="group relative"
+      className="group"
     >
-      <div
-        {...attributes}
-        {...listeners}
-        aria-label={`${label}. Arraste para mudar a ordem.`}
-        title={label}
-        className={`relative aspect-[3/4] w-full cursor-grab touch-manipulation overflow-hidden rounded-md bg-papel transition-shadow active:cursor-grabbing ${
-          isDragging ? 'shadow-folha-alta' : 'shadow-folha'
-        }`}
-      >
-        {thumb ? (
-          <img
-            src={thumb}
-            alt=""
-            draggable={false}
-            className="absolute top-1/2 left-1/2 select-none transition-transform duration-200 ease-out motion-reduce:transition-none"
-            style={{
-              maxWidth: odd ? '133.33%' : '100%',
-              maxHeight: odd ? '75%' : '100%',
-              transform: `translate(-50%, -50%) rotate(${page.turns * 90}deg)`,
-            }}
-          />
-        ) : (
-          <div className="absolute inset-0 animate-pulse bg-linha/50 motion-reduce:animate-none" />
+      <div className="relative">
+        <div
+          {...attributes}
+          {...listeners}
+          aria-label={`${label}. Arraste para mudar a ordem.`}
+          title={label}
+          className={`relative aspect-[3/4] w-full cursor-grab touch-manipulation overflow-hidden rounded-md bg-papel transition-shadow active:cursor-grabbing ${
+            isDragging ? 'shadow-folha-alta' : 'shadow-folha'
+          }`}
+        >
+          {thumb ? (
+            <img
+              src={thumb}
+              alt=""
+              draggable={false}
+              className="absolute top-1/2 left-1/2 select-none transition-transform duration-200 ease-out motion-reduce:transition-none"
+              style={{
+                maxWidth: odd ? '133.33%' : '100%',
+                maxHeight: odd ? '75%' : '100%',
+                transform: `translate(-50%, -50%) rotate(${page.turns * 90}deg)`,
+              }}
+            />
+          ) : (
+            <div className="absolute inset-0 animate-pulse bg-linha/50 motion-reduce:animate-none" />
+          )}
+        </div>
+        {/* Fora da área arrastável: o nome dela, para leitores de tela, já diz isso. */}
+        {page.autoCropped && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-1.5 bottom-1.5 rounded-full bg-kraft px-1.5 py-px text-[0.66rem] font-bold text-[#2b1d08] sm:right-2 sm:bottom-2 sm:px-2 sm:py-0.5 sm:text-[0.72rem]"
+          >
+            Endireitada
+          </span>
         )}
       </div>
-      {/* Selos ficam fora da área arrastável: o nome dela, para leitores de tela, já diz tudo isso. */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-2 left-2 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-tinta px-1.5 text-xs font-bold text-papel"
-      >
-        {number}
-      </span>
-      {page.autoCropped && (
+      <div className="mt-1 flex items-center justify-between gap-1">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-1.5 bottom-12 rounded-full bg-kraft px-1.5 py-px text-[0.66rem] font-bold text-[#2b1d08] sm:right-2 sm:px-2 sm:py-0.5 sm:text-[0.72rem]"
+          className="ml-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-tinta px-1.5 text-xs font-bold text-papel"
         >
-          Endireitada
+          {number}
         </span>
-      )}
-      <div className="mt-1 flex items-center justify-center">
         <div className="flex items-center">
           <ToolButton label={`Girar a página ${number} para a esquerda`} onClick={() => onRotate(page.id, -1)}>
             <RotateLeft />
@@ -188,7 +190,7 @@ function ToolButton({ label, onClick, children }: { label: string; onClick: () =
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="inline-flex size-9 items-center justify-center rounded-full text-suave transition-colors hover:bg-tinta/[0.07] hover:text-tinta"
+      className="inline-flex size-8 items-center justify-center rounded-full text-suave transition-colors hover:bg-tinta/[0.07] hover:text-tinta sm:size-9"
     >
       {children}
     </button>
