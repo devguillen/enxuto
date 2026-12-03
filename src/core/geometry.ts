@@ -128,7 +128,7 @@ export function convexHull(points: readonly Point[]): Point[] {
 
 /** Remove vértices quase colineares até sobrarem no máximo `max` (para a busca exaustiva ser rápida). */
 export function reducePolygon(polygon: readonly Point[], max: number): Point[] {
-  let poly = [...polygon];
+  const poly = [...polygon];
   while (poly.length > max) {
     let weakest = 0;
     let weakestArea = Infinity;
