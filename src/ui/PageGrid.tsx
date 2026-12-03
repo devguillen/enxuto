@@ -147,7 +147,7 @@ function PageCard({
           {number}
         </span>
         {page.autoCropped && (
-          <span className="absolute top-2 right-2 rounded-full bg-kraft px-2 py-0.5 text-[0.72rem] font-bold text-[#2b1d08]">
+          <span className="absolute right-1.5 bottom-1.5 rounded-full bg-kraft px-1.5 py-px text-[0.66rem] font-bold text-[#2b1d08] sm:right-2 sm:bottom-2 sm:px-2 sm:py-0.5 sm:text-[0.72rem]">
             Endireitada
           </span>
         )}
