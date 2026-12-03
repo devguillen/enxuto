@@ -82,8 +82,8 @@ export default function App() {
     };
     // Colar uma imagem (um print, por exemplo) com Ctrl+V.
     const paste = (e: ClipboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest('input, textarea')) return;
+      // Colando texto num campo, o Ctrl+V é do campo.
+      if (e.target instanceof Element && e.target.closest('input, textarea')) return;
       const files = [...(e.clipboardData?.files ?? [])];
       if (files.length) {
         e.preventDefault();
