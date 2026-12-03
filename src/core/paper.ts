@@ -17,7 +17,8 @@ export const A4: Physical = { widthMm: 210, heightMm: 297, label: 'Folha A4' };
 export const ID_CARD: Physical = { widthMm: 85.6, heightMm: 53.98, label: 'Cartão (RG, CNH)' };
 
 const KNOWN = [A4, ID_CARD];
-const TOLERANCE = 0.04;
+/** Folga na proporção: a foto nunca é perfeita, e A4 e Carta diferem 9%. */
+const TOLERANCE = 0.05;
 
 /** Reconhece A4 ou cartão pela proporção (em qualquer orientação). */
 export function snapToKnownFormat(width: number, height: number): Physical | null {
