@@ -240,3 +240,88 @@
     }
   }
 }
+
+/*
+ * O palco 3D da tela inicial: a foto e a folha soltas no ar, flutuando em
+ * ritmos diferentes, com a sombra no chão encolhendo quando sobem.
+ */
+.palco {
+  perspective: 1600px;
+  perspective-origin: 50% 35%;
+}
+.cena {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 7deg)) rotateY(var(--ry, -12deg));
+  transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.objeto {
+  transform-style: preserve-3d;
+  transform: translateZ(var(--z, 0));
+  animation: flutuar 7s ease-in-out infinite;
+}
+@keyframes flutuar {
+  0%,
+  100% {
+    transform: translateZ(var(--z, 0)) translateY(0);
+  }
+  50% {
+    transform: translateZ(var(--z, 0)) translateY(-14px);
+  }
+}
+.sombra-chao {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(15 20 30 / 0.3), transparent);
+  filter: blur(6px);
+  animation: sombra 7s ease-in-out infinite;
+}
+@media (prefers-color-scheme: dark) {
+  .sombra-chao {
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent);
+  }
+}
+@keyframes sombra {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.86);
+    opacity: 0.65;
+  }
+}
+/* O carimbo desce do alto e para pairando logo acima da folha. */
+.carimbo-3d {
+  color: #6b3fb5;
+  background: rgb(255 255 255 / 0.88);
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  padding: 0.1rem 0.7rem 0.15rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 16px 18px -10px rgb(60 30 110 / 0.45);
+  transform: translateZ(40px) rotate(-8deg);
+  animation: pousar 950ms 500ms cubic-bezier(0.2, 0.9, 0.25, 1.1) both;
+}
+@keyframes pousar {
+  from {
+    opacity: 0;
+    transform: translateZ(460px) rotate(-30deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    transform: translateZ(40px) rotate(-8deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .objeto,
+  .sombra-chao,
+  .carimbo-3d {
+    animation: none;
+  }
+  .cena {
+    transition: none;
+  }
+}
