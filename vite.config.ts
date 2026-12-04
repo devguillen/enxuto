@@ -31,7 +31,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,mjs}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,mjs}'],
         // O decodificador de HEIC (1,3 MB) só é baixado por quem abre foto de iPhone fora do Safari.
         globIgnores: ['**/heic2any-*.js'],
         runtimeCaching: [
