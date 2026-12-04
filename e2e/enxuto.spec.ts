@@ -186,10 +186,10 @@ test.describe('tela inicial', () => {
     await expect(page.getByTestId('result-size')).toContainText(/KB$/);
   });
 
-  test('"Testar com esta foto" abre a foto do antes e depois e chega no limite anunciado', async ({ page }) => {
+  test('a foto de exemplo é a do antes e depois e chega no limite anunciado', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('img', { name: /^Antes: foto de um comprovante/ })).toBeVisible();
-    await page.getByRole('button', { name: 'Testar com esta foto' }).click();
+    await page.getByRole('button', { name: 'Testar com uma foto de exemplo' }).click();
     await waitForResult(page);
     await expect(panel(page).getByRole('radio', { name: '200 KB', exact: true })).toHaveAttribute('aria-checked', 'true');
     await expect(page.getByText('CABE', { exact: true })).toBeVisible();
