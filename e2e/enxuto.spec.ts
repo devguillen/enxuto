@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import jpeg from 'jpeg-js';
 import { addFiles, chooseLimit, download, panel, pdfInfo, waitForResult } from './helpers';
 
-test.describe('do envelope ao arquivo que cabe', () => {
+test.describe('da foto ao arquivo que cabe', () => {
   test('foto torta de um comprovante vira página A4 endireitada, e o PDF respeita o limite', async ({ page }) => {
     await page.goto('/');
     await addFiles(page, 'foto-comprovante.jpg');
@@ -173,5 +173,28 @@ test.describe('páginas', () => {
     await panel(page).getByRole('button', { name: 'Conferir como ficou' }).click();
     const dialog = page.getByRole('dialog', { name: 'contrato.pdf' });
     await expect(dialog.getByRole('list', { name: 'Páginas do arquivo final' }).getByRole('listitem')).toHaveCount(3);
+  });
+});
+
+test.describe('tela inicial', () => {
+  test('o limite escolhido na tela inicial vale para o arquivo', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('radiogroup', { name: 'Limite do site' }).getByRole('radio', { name: '500 KB', exact: true }).click();
+    await addFiles(page, 'foto-comprovante.jpg');
+    await waitForResult(page);
+    await expect(panel(page).getByRole('radio', { name: '500 KB', exact: true })).toHaveAttribute('aria-checked', 'true');
+    await expect(page.getByTestId('result-size')).toContainText(/KB$/);
+  });
+
+  test('"Testar com esta foto" abre a foto do antes e depois e chega no limite anunciado', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('img', { name: /^Antes: foto de um comprovante/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Testar com esta foto' }).click();
+    await waitForResult(page);
+    await expect(panel(page).getByRole('radio', { name: '200 KB', exact: true })).toHaveAttribute('aria-checked', 'true');
+    await expect(page.getByText('CABE', { exact: true })).toBeVisible();
+    const file = await download(page);
+    expect(file.name).toBe('foto-de-exemplo.pdf');
+    expect(file.bytes.length).toBeLessThanOrEqual(200_000);
   });
 });
