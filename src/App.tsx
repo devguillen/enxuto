@@ -144,15 +144,21 @@ export default function App() {
           <a href="./" className="text-[1.45rem] font-extrabold tracking-tight">
             Enxuto
           </a>
-          <p className="flex items-center gap-1.5 text-sm text-suave">
-            <Lock />
-            <span>
-              <span className="hidden sm:inline">Seus arquivos </span>
-              <span className="sm:hidden">Nada </span>
-              <span className="hidden sm:inline">não saem</span>
-              <span className="sm:hidden">sai</span> deste aparelho
-            </span>
-          </p>
+          {empty ? (
+            <a className="text-sm font-bold text-suave underline-offset-4 hover:text-tinta hover:underline" href="https://github.com/devguillen/enxuto">
+              Código aberto no GitHub
+            </a>
+          ) : (
+            <p className="flex items-center gap-1.5 text-sm text-suave">
+              <Lock />
+              <span>
+                <span className="hidden sm:inline">Seus arquivos </span>
+                <span className="sm:hidden">Nada </span>
+                <span className="hidden sm:inline">não saem</span>
+                <span className="sm:hidden">sai</span> deste aparelho
+              </span>
+            </p>
+          )}
         </header>
 
         {empty ? (
