@@ -107,11 +107,11 @@ export function Envelope({ open, onFiles }: { open: boolean; onFiles: (files: Fi
               {HISTORY.map((h, i) => (
                 <tr key={h.to} className={`border-b border-kraft-tinta/45 align-top ${i === 0 ? 'hidden sm:table-row' : ''}`}>
                   <td className="py-2 pr-3 leading-snug">
-                    <span className="line-through decoration-caneta decoration-2">{h.to}</span>
-                    <span className="block text-[0.85rem] line-through decoration-caneta decoration-2">{h.subject}</span>
+                    <span className="line-through decoration-[#1f3ea3] decoration-2">{h.to}</span>
+                    <span className="block text-[0.85rem] line-through decoration-[#1f3ea3] decoration-2">{h.subject}</span>
                   </td>
                   <td className="py-2 text-right tabular-nums">
-                    <span className="line-through decoration-caneta decoration-2">{h.date}</span>
+                    <span className="line-through decoration-[#1f3ea3] decoration-2">{h.date}</span>
                   </td>
                 </tr>
               ))}
