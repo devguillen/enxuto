@@ -35,6 +35,7 @@ O caminho de sempre é baixar um app cheio de anúncio ou mandar o documento par
 - **Abre PDF com senha** (fatura, holerite) e o resultado sai sem senha.
 - Aceita **JPG, PNG, WebP, foto de iPhone (HEIC) e PDF**. Também dá para colar uma imagem com Ctrl+V ou, no celular, fotografar direto.
 - **Funciona sem internet** depois da primeira visita e pode ser instalado como app.
+- **Dá para testar na hora**: a tela inicial mostra o antes e depois de uma foto torta de comprovante, e um clique abre essa mesma foto no app.
 
 <table>
   <tr>
@@ -53,7 +54,7 @@ Medidos no Chrome, numa máquina de nuvem de 2 núcleos (um notebook comum é ma
 | 3 fotos de 8 MP + PDF de 3 páginas (2,5 MB) | 500 KB | 360 KB, texto do PDF intacto | 3,9 s |
 | Frente e verso do RG (1,7 MB), preto e branco | qualquer | **15 KB**, ~460 dpi, uma folha | 3,2 s |
 
-O carregamento inicial é de **104 KB** (gzip). O leitor de PDF e o decodificador de HEIC só são baixados por quem precisa deles.
+O carregamento inicial é de **105 KB** (gzip). O leitor de PDF e o decodificador de HEIC só são baixados por quem precisa deles.
 
 ## Como funciona por dentro
 
@@ -135,7 +136,7 @@ O OpenCV para navegador tem ~8 MB. A detecção do Enxuto, com a geometria e a c
 - **React 19** + **TypeScript** (estrito) + **Vite** + **Tailwind CSS 4**
 - **Web Worker** com **Comlink**, **pdf-lib** (escrita), **pdf.js** (leitura, carregado sob demanda), **fflate**, **dnd-kit**
 - **Vitest**: 125 testes unitários, com imagens sintéticas e projeção de câmera pinhole
-- **Playwright**: 15 testes ponta a ponta no build de produção, desktop e celular, conferindo os arquivos baixados com pdf-lib
+- **Playwright**: 17 testes ponta a ponta no build de produção, desktop e celular, conferindo os arquivos baixados com pdf-lib
 - **PWA** com Workbox; **GitHub Actions** com lint, tipos, testes e deploy no GitHub Pages
 
 ## Rodando na sua máquina
