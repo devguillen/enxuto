@@ -74,11 +74,12 @@ export function PageGrid({ pages, sources, settings, onMove, onRotate, onEdit, o
               onRemove={onRemove}
             />
           ))}
-          <li>
+          {/* No celular, uma faixa larga; no computador, uma folha em branco ao lado das outras */}
+          <li className="col-span-2 sm:col-span-1">
             <button
               type="button"
               onClick={onAdd}
-              className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-2 rounded-[2px] border-2 border-dashed border-kraft-texto/45 font-bold text-kraft-texto transition-colors hover:border-kraft-texto hover:bg-papel/40"
+              className="flex h-14 w-full items-center justify-center gap-2 rounded-[2px] border-2 border-dashed border-kraft-texto/45 font-bold text-kraft-texto transition-colors hover:border-kraft-texto hover:bg-papel/40 sm:aspect-[3/4] sm:h-auto sm:flex-col"
             >
               <Plus width="1.6em" height="1.6em" />
               Adicionar páginas
