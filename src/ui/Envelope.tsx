@@ -34,70 +34,112 @@ export function useFilePickers(onFiles: (files: File[]) => void) {
 }
 
 /**
- * O envelope pardo onde os documentos entram. Quando um arquivo é arrastado
- * sobre a janela, a aba se abre e uma folha aparece saindo dele.
+ * Os lugares por onde este envelope já passou. Todo mundo já mandou
+ * documento para algum deles, e cada um tinha um limite diferente.
+ */
+const HISTORY = [
+  { to: 'RH, admissão', subject: 'RG, CPF e comprovante, máx. 1 MB', date: '12/03' },
+  { to: 'Matrícula da faculdade', subject: 'Histórico escolar, máx. 2 MB', date: '05/08' },
+  { to: 'Plano de saúde', subject: 'Pedido de reembolso, máx. 500 KB', date: '21/10' },
+];
+
+/**
+ * O envelope vai-e-vem, aquele pardo de repartição que circula com a tabela
+ * de destinatários impressa: cada envio risca a linha anterior. A próxima
+ * linha é a sua. Enquanto um arquivo é arrastado sobre a janela, uma folha
+ * desce para dentro dele e aparece pelos furos.
  */
 export function Envelope({ open, onFiles }: { open: boolean; onFiles: (files: File[]) => void }) {
   const { inputs, openFiles, openCamera } = useFilePickers(onFiles);
   return (
-    <div className="relative mx-auto w-full max-w-[44rem] pt-14" data-open={open}>
+    <div className="relative pt-3 sm:pt-10" data-open={open}>
       {inputs}
-      {/* A folha que sai do envelope enquanto se arrasta um arquivo */}
+      {/* A folha que entra no envelope enquanto se arrasta um arquivo */}
       <div
         aria-hidden="true"
-        className={`folha absolute inset-x-[16%] top-16 h-[55%] transition-transform duration-300 ease-out motion-reduce:transition-none ${
-          open ? '-translate-y-12' : 'translate-y-6'
+        className={`folha absolute inset-x-[10%] top-0 h-40 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+          open ? 'translate-y-0' : 'translate-y-16'
         }`}
       >
-        <div className="mx-6 mt-6 space-y-2.5">
-          {[78, 92, 64, 85].map((w) => (
-            <div key={w} className="h-2 rounded-full bg-linha" style={{ width: `${w}%` }} />
+        <div className="mx-6 mt-5 space-y-2">
+          {[72, 88, 60].map((w) => (
+            <div key={w} className="h-1.5 bg-linha" style={{ width: `${w}%` }} />
           ))}
         </div>
       </div>
 
-      <div className="relative">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 640 400"
-          preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-full drop-shadow-[0_18px_30px_rgb(60_40_10/0.28)]"
-        >
-          <rect width="640" height="400" rx="14" fill="var(--kraft)" />
-          <path d="M0 14 L300 232 L0 386 Z" fill="var(--kraft-claro)" opacity="0.55" />
-          <path d="M640 14 L340 232 L640 386 Z" fill="var(--kraft-claro)" opacity="0.4" />
-          <path d="M8 400 L320 196 L632 400 Z" fill="var(--kraft)" />
-          <path d="M8 400 L320 196 L632 400" fill="none" stroke="var(--kraft-escuro)" strokeOpacity="0.35" strokeWidth="2" />
-        </svg>
-        {/* Aba de cima: gira para trás e abre o envelope */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 640 250"
-          preserveAspectRatio="none"
-          className="absolute inset-x-0 top-0 h-[58%] w-full origin-top transition-transform duration-300 ease-out motion-reduce:transition-none"
-          style={{ transform: open ? 'perspective(900px) rotateX(180deg)' : 'none' }}
-        >
-          <path d="M0 14 Q0 0 14 0 L626 0 Q640 0 640 14 L332 240 Q320 249 308 240 Z" fill="var(--kraft-escuro)" />
+      <div className="relative overflow-hidden rounded-[3px] bg-kraft text-kraft-tinta shadow-folha-alta">
+        {/* Boca do envelope: a aba de cima e o fecho de botão e cordão, enrolado em oito */}
+        <div aria-hidden="true" className="h-12 border-b-2 border-kraft-escuro/60 bg-kraft-claro sm:h-14" />
+        <svg aria-hidden="true" viewBox="0 0 80 104" className="absolute top-1 left-1/2 h-[6.5rem] -translate-x-1/2 sm:top-2">
+          <path
+            d="M40 24 C62 30 62 66 40 78 C18 90 18 54 40 46 C58 40 60 12 40 24 C22 34 20 64 40 78 C52 86 66 92 58 102"
+            fill="none"
+            stroke="#f1e7cf"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+          <circle cx="40" cy="24" r="10" fill="var(--kraft-escuro)" />
+          <circle cx="40" cy="24" r="3.2" fill="var(--kraft-claro)" />
+          <circle cx="40" cy="78" r="10" fill="var(--kraft-escuro)" />
+          <circle cx="40" cy="78" r="3.2" fill="var(--kraft)" />
         </svg>
 
-        <div className="relative flex min-h-[22rem] items-end justify-center px-5 pt-36 pb-8 sm:min-h-[25rem] sm:pt-40">
-          <div className="folha w-full max-w-[26rem] px-6 py-5 text-center">
-            <p className="text-[1.15rem] leading-snug font-bold">
-              <span className="hidden sm:inline">Arraste fotos ou PDFs para o envelope</span>
-              <span className="sm:hidden">Escolha fotos ou PDFs</span>
-            </p>
-            <p className="mt-1 text-sm text-suave">JPG, PNG, foto de iPhone (HEIC) e PDF, mesmo com senha.</p>
-            <div className="mt-4 flex flex-wrap justify-center gap-2">
-              <button type="button" className="btn btn-primario" onClick={openFiles}>
+        <div className="relative px-4 pt-12 pb-5 sm:px-8 sm:pt-14 sm:pb-8">
+          {/* Os furos que deixam ver se tem algo dentro */}
+          <div aria-hidden="true" className="absolute top-14 right-3.5 flex flex-col gap-4 sm:top-16 sm:right-5 sm:gap-5">
+            {[0, 1, 2].map((i) => (
+              <span
+                key={i}
+                className={`size-6 rounded-full sm:size-7 shadow-[inset_0_2px_3px_rgb(40_25_5/0.45)] transition-colors duration-300 ${open ? 'bg-papel' : 'bg-mesa'}`}
+              />
+            ))}
+          </div>
+
+          <table aria-hidden="true" className="w-[calc(100%-2.75rem)] border-collapse text-left text-[0.95rem]">
+            <thead>
+              <tr className="border-b-2 border-kraft-tinta/70 text-[0.8rem]">
+                <th className="py-1.5 pr-3 font-bold">Para</th>
+                <th className="w-14 py-1.5 text-right font-bold">Data</th>
+              </tr>
+            </thead>
+            <tbody>
+              {HISTORY.map((h, i) => (
+                <tr key={h.to} className={`border-b border-kraft-tinta/45 align-top ${i === 0 ? 'hidden sm:table-row' : ''}`}>
+                  <td className="py-2 pr-3 leading-snug">
+                    <span className="line-through decoration-caneta decoration-2">{h.to}</span>
+                    <span className="block text-[0.85rem] line-through decoration-caneta decoration-2">{h.subject}</span>
+                  </td>
+                  <td className="py-2 text-right tabular-nums">
+                    <span className="line-through decoration-caneta decoration-2">{h.date}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          {/* A linha em branco: o próximo envio é o seu */}
+          <div className="folha mt-4 grid gap-3.5 px-4 py-4 text-tinta sm:mt-5 sm:px-5 sm:py-5">
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className="btn btn-primario h-12 grow px-5 text-[1.02rem] sm:grow-0" onClick={openFiles}>
                 <Plus />
                 Escolher arquivos
               </button>
-              <button type="button" className="btn btn-contorno sm:hidden" onClick={openCamera}>
+              <button type="button" className="btn btn-contorno h-12 grow sm:hidden" onClick={openCamera}>
                 <Camera />
                 Fotografar
               </button>
             </div>
-            <p className="mt-3 hidden text-xs text-suave sm:block">Também dá para colar uma imagem com Ctrl+V.</p>
+            <div>
+              <p className="leading-snug font-bold">
+                <span className="hidden sm:inline">Ou arraste fotos e PDFs para este envelope.</span>
+                <span className="sm:hidden">Fotos e PDFs, do celular ou do computador.</span>
+              </p>
+              <p className="mt-0.5 text-sm text-suave">
+                JPG, PNG, foto de iPhone (HEIC) e PDF, mesmo com senha.
+                <span className="hidden sm:inline"> Também dá para colar uma imagem com Ctrl+V.</span>
+              </p>
+            </div>
           </div>
         </div>
       </div>
