@@ -1,8 +1,7 @@
 import { COMMON_LIMITS, formatBytes } from '../core/bytes';
-import antes from '../assets/exemplo-antes.webp';
-import depois from '../assets/exemplo-depois.webp';
 import { Bookmark } from './Bookmark';
 import { Camera, Plus } from './icons';
+import { Stage } from './Stage';
 
 /** Os números do exemplo: a mesma foto que o botão "Testar" abre, medida no app com limite de 200 KB. */
 export const SAMPLE = { url: './exemplo/foto-de-exemplo.jpg', name: 'foto-de-exemplo.jpg', before: 2_616_847, after: 167_723 };
@@ -21,8 +20,8 @@ interface Props {
 /**
  * A tela inicial ocupa a tela inteira, de borda a borda, sem rolagem no
  * computador. À esquerda, o limite que o site pede e os arquivos. À direita,
- * sobre o pardo do envelope, o antes e o depois de verdade: uma foto torta de
- * celular e o PDF que o Enxuto fez dela, carimbado.
+ * soltos no ar, o antes e o depois de verdade: uma foto torta de celular e o
+ * PDF que o Enxuto fez dela, carimbado.
  *
  * Os tamanhos usam a altura da janela (vh) para caber inteiro também em
  * notebook de tela baixa.
@@ -97,61 +96,20 @@ export function Home({ limit, onLimit, onOpenFiles, onOpenCamera, onSample, load
         <footer className="hidden pb-6 text-sm text-suave lg:block">Código aberto. Funciona sem internet depois da primeira visita.</footer>
       </div>
 
-      {/* O lado pardo, de borda a borda: a mesma cor do envelope de documentos */}
+      {/* O antes e o depois soltos no ar, em 3D */}
       <section
         aria-label="Exemplo de antes e depois"
-        className="relative flex flex-col bg-kraft px-5 pt-14 pb-8 text-[#1a1408] sm:px-10 lg:h-dvh lg:min-h-[38rem] lg:justify-center lg:px-[clamp(2rem,4vw,5rem)] lg:py-0"
+        className="relative flex flex-col px-5 pt-14 pb-10 sm:px-10 lg:h-dvh lg:min-h-[38rem] lg:justify-center lg:px-[clamp(2rem,4vw,5rem)] lg:py-0"
       >
         <a
-          className="absolute top-5 right-5 text-sm font-bold underline-offset-4 hover:underline sm:right-10 lg:top-7 lg:right-[clamp(2rem,4vw,5rem)]"
+          className="absolute top-5 right-5 text-sm font-bold text-suave underline-offset-4 hover:text-tinta hover:underline sm:right-10 lg:top-7 lg:right-[clamp(2rem,4vw,5rem)]"
           href="https://github.com/devguillen/enxuto"
         >
           Código aberto no GitHub
         </a>
-
-        <figure className="mx-auto w-full max-w-[36rem] lg:w-[min(36rem,100%,(100dvh-12rem)*1.18)]">
-          <div className="relative aspect-[1.18] w-full">
-            {/* Antes: a foto do celular, torta, em cima da mesa */}
-            <div className="absolute top-0 left-0 w-[70%]">
-              <img
-                src={antes}
-                alt="Antes: foto de um comprovante de residência tirada torta, em cima de uma mesa de madeira"
-                width={720}
-                height={540}
-                className="w-full -rotate-[4deg] rounded-[14px] shadow-folha-alta ring-[6px] ring-white"
-              />
-              <p className="mt-5 ml-1 text-sm leading-snug">
-                <span className="block font-bold">Foto do celular</span>
-                <span>{formatBytes(SAMPLE.before)}, torta</span>
-              </p>
-            </div>
-            {/* Depois: a folha A4 endireitada, carimbada */}
-            <div className="absolute right-0 bottom-0 w-[43%] rotate-[2.5deg]">
-              <img
-                src={depois}
-                alt="Depois: a mesma folha endireitada numa página A4, com o texto nítido"
-                width={520}
-                height={735}
-                className="w-full rounded-md bg-white shadow-folha-alta"
-              />
-              <span
-                aria-hidden="true"
-                data-novo="true"
-                style={{ animationDelay: '450ms', color: '#6b3fb5' }}
-                className="carimbo absolute right-[8%] bottom-[14%] bg-white/85 text-[1.35rem] sm:text-[1.7rem]"
-              >
-                CABE
-              </span>
-            </div>
-            <p className="absolute right-[47%] bottom-0 text-right text-sm leading-snug">
-              <span className="block font-bold">PDF para o site</span>
-              <span>{formatBytes(SAMPLE.after)}, folha A4</span>
-            </p>
-          </div>
-          <figcaption className="mt-7 text-sm lg:text-right">
-            O PDF foi feito pelo Enxuto a partir da foto, com limite de 200 KB.
-          </figcaption>
-        </figure>
+        <div className="mx-auto w-full max-w-[40rem] lg:w-[min(40rem,100%,(100dvh-11rem)*1.12)]">
+          <Stage before={SAMPLE.before} after={SAMPLE.after} />
+        </div>
       </section>
     </div>
   );
