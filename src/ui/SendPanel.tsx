@@ -33,7 +33,7 @@ export function SendPanel({ settings, pageCount, processing, download, onChange,
     extension === '.zip' ? `Baixar ${pageCount} imagens (.zip)` : extension === '.jpg' ? 'Baixar imagem' : 'Baixar PDF';
 
   return (
-    <div className="space-y-6">
+    <div className="formulario">
       <LimitField limit={settings.limit} onChange={(limit) => onChange({ limit })} />
 
       <Field label="Formato">
@@ -52,7 +52,7 @@ export function SendPanel({ settings, pageCount, processing, download, onChange,
       </Field>
 
       <Field label="Cores">
-        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Cores">
+        <div className="flex flex-wrap gap-x-1 gap-y-0.5" role="radiogroup" aria-label="Cores">
           {COLORS.map((c) => (
             <button
               key={c.value}
@@ -81,10 +81,10 @@ export function SendPanel({ settings, pageCount, processing, download, onChange,
             onChange={(page) => onChange({ page })}
           />
           {settings.page === 'a4' && (
-            <label className="mt-3 flex cursor-pointer items-center gap-2.5 text-[0.95rem]">
+            <label className="mt-2 flex cursor-pointer items-center gap-2.5 pl-1.5 text-[0.95rem]">
               <input
                 type="checkbox"
-                className="size-[1.15rem] accent-[var(--caneta)]"
+                className="marca"
                 checked={settings.perSheet === 2}
                 onChange={(e) => onChange({ perSheet: e.target.checked ? 2 : 1 })}
               />
@@ -96,7 +96,7 @@ export function SendPanel({ settings, pageCount, processing, download, onChange,
 
       <NameField value={settings.fileName} extension={extension} onChange={(fileName) => onChange({ fileName })} />
 
-      <div className="space-y-3 border-t border-linha pt-6">
+      <div className="campo-caixa space-y-3">
         <FitMeter processing={processing} limit={settings.limit} multiple={result?.mime === 'application/zip'} />
         <a
           href={ready && url ? url : undefined}
@@ -120,11 +120,12 @@ export function SendPanel({ settings, pageCount, processing, download, onChange,
   );
 }
 
+/** Uma caixa do formulário, com o nome do campo no canto de cima. */
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <fieldset>
-      <legend className="rotulo">{label}</legend>
-      {children}
+    <fieldset className="campo-caixa">
+      <legend className="rotulo float-left w-full">{label}</legend>
+      <div className="clear-left">{children}</div>
     </fieldset>
   );
 }
@@ -145,7 +146,7 @@ function Segmented<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={name}>
+    <div className="flex flex-wrap gap-x-1 gap-y-0.5" role="radiogroup" aria-label={name}>
       {options.map((o) => (
         <button key={o.value} type="button" role="radio" aria-checked={value === o.value} className="ficha" onClick={() => onChange(o.value)}>
           {o.label}
@@ -172,7 +173,7 @@ function LimitField({ limit, onChange }: { limit: number; onChange: (limit: numb
 
   return (
     <Field label="Limite do site">
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Limite do site">
+      <div className="flex flex-wrap gap-x-1 gap-y-0.5" role="radiogroup" aria-label="Limite do site">
         {LIMITS.map((l) => (
           <button
             key={l}
@@ -221,7 +222,7 @@ function LimitField({ limit, onChange }: { limit: number; onChange: (limit: numb
 function NameField({ value, extension, onChange }: { value: string; extension: string; onChange: (v: string) => void }) {
   const id = useId();
   return (
-    <div>
+    <div className="campo-caixa">
       <label htmlFor={id} className="rotulo">
         Nome do arquivo
       </label>

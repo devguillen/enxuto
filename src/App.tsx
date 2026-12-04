@@ -196,7 +196,7 @@ export default function App() {
               </button>
             </section>
 
-            <aside aria-label="Envio" className="folha mt-10 p-5 sm:p-6 lg:sticky lg:top-6 lg:mt-0">
+            <aside aria-label="Envio" className="mt-10 lg:sticky lg:top-6 lg:mt-0">
               <SendPanel
                 settings={state.settings}
                 pageCount={state.pages.length}
@@ -244,7 +244,7 @@ export default function App() {
 
       {dragging && !empty && (
         <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-kraft/30 backdrop-blur-[2px]">
-          <p className="rounded-2xl bg-papel px-6 py-4 text-lg font-bold shadow-folha-alta">Solte para adicionar as páginas</p>
+          <p className="rounded-[3px] bg-papel px-6 py-4 text-lg font-bold shadow-folha-alta">Solte para adicionar as páginas</p>
         </div>
       )}
 
