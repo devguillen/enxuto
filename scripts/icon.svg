@@ -1,19 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#e6d5a8"/>
-  <!-- folha entrando no envelope -->
-  <g transform="rotate(-4 256 150)">
-    <rect x="168" y="58" width="176" height="150" fill="#ffffff"/>
-    <rect x="194" y="86" width="110" height="12" fill="#1f3ea3"/>
-    <rect x="194" y="112" width="86" height="10" fill="#c9c2b0"/>
+  <rect width="512" height="512" rx="0" fill="#2448d8"/>
+  <!-- folha saindo do envelope -->
+  <g transform="rotate(-6 256 230)">
+    <rect x="150" y="92" width="212" height="250" rx="10" fill="#ffffff"/>
+    <rect x="182" y="132" width="148" height="16" rx="8" fill="#2448d8"/>
+    <rect x="182" y="168" width="118" height="16" rx="8" fill="#c7d1f7"/>
+    <rect x="182" y="204" width="134" height="16" rx="8" fill="#c7d1f7"/>
   </g>
-  <!-- envelope vai-e-vem -->
-  <rect x="128" y="120" width="256" height="320" rx="6" fill="#bd8f52"/>
-  <rect x="128" y="120" width="256" height="58" rx="6" fill="#cda36c"/>
-  <rect x="128" y="172" width="256" height="6" fill="#9b6e36"/>
-  <path d="M256 150 C290 160 290 222 256 236 C222 250 222 192 256 182 C282 174 286 140 256 150" fill="none" stroke="#f1e7cf" stroke-width="9" stroke-linecap="round"/>
-  <circle cx="256" cy="150" r="17" fill="#9b6e36"/>
-  <circle cx="256" cy="232" r="17" fill="#9b6e36"/>
-  <!-- linhas riscadas da tabela -->
-  <path d="M160 290 H352 M160 336 H352 M160 382 H352" stroke="#1d150a" stroke-opacity="0.55" stroke-width="5"/>
-  <path d="M168 274 H290 M168 320 H270" stroke="#1f3ea3" stroke-width="8" stroke-linecap="round"/>
+  <!-- envelope pardo -->
+  <path d="M96 236 L256 330 L416 236 L416 404 Q416 420 400 420 L112 420 Q96 420 96 404 Z" fill="#c99a5b"/>
+  <path d="M96 404 L224 318 M416 404 L288 318" stroke="#a97b3e" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <path d="M96 236 L256 330 L416 236" stroke="#dcb47e" stroke-width="10" stroke-linejoin="round" fill="none"/>
 </svg>

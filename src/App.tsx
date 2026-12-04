@@ -121,16 +121,12 @@ export default function App() {
   return (
     <>
       {inputs}
-      <div className="mx-auto max-w-[1180px] px-4 pb-28 sm:px-8 lg:pb-16">
-        <header className="flex items-start justify-between gap-4 pb-6">
-          {/* A etiqueta na aba da pasta */}
-          <a
-            href="./"
-            className="rounded-b-[3px] bg-papel px-4 pt-4 pb-2 text-[1.4rem] leading-none font-extrabold tracking-tight shadow-folha sm:px-5 sm:pt-5"
-          >
+      <div className="mx-auto max-w-[1240px] px-4 pb-28 sm:px-6 lg:pb-16">
+        <header className="flex items-center justify-between gap-4 py-5">
+          <a href="./" className="text-[1.45rem] font-extrabold tracking-tight">
             Enxuto
           </a>
-          <p className="flex items-center gap-1.5 pt-4 text-sm text-suave sm:pt-5">
+          <p className="flex items-center gap-1.5 text-sm text-suave">
             <Lock />
             <span>
               <span className="hidden sm:inline">Seus arquivos </span>
@@ -142,21 +138,16 @@ export default function App() {
         </header>
 
         {empty ? (
-          <main id="conteudo" className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)] lg:items-start lg:gap-16">
-            <div>
-              <h1 className="mt-6 max-w-[15ch] text-[2.5rem] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance sm:mt-10 sm:text-[3.9rem]">
-                Seus documentos no tamanho que o site pede.
-              </h1>
-              <p className="mt-5 max-w-[46ch] text-[1.08rem] leading-relaxed text-pretty">
-                Junte fotos e PDFs, endireite o que foi fotografado torto e comprima até caber no limite. Tudo acontece
-                aqui, no navegador: nenhum arquivo é enviado para a internet.
-              </p>
-              <Measured />
-            </div>
-            <div className="mt-8 lg:mt-0">
-              <Envelope open={dragging} onFiles={(files) => void addFiles(files)} />
-              {importing && <ImportingNote {...importing} />}
-            </div>
+          <main id="conteudo">
+            <h1 className="mx-auto mt-4 max-w-[38rem] text-center text-[2.2rem] leading-[1.06] font-extrabold tracking-tight text-balance sm:text-[3.1rem]">
+              Seus documentos no tamanho que o site pede
+            </h1>
+            <p className="mx-auto mt-4 max-w-[36rem] text-center text-[1.08rem] leading-relaxed text-pretty text-suave">
+              Junte fotos e PDFs, endireite o que foi fotografado torto e comprima até caber no limite. Tudo acontece
+              aqui, no navegador: nenhum arquivo é enviado para a internet.
+            </p>
+            <Envelope open={dragging} onFiles={(files) => void addFiles(files)} />
+            {importing && <ImportingNote {...importing} />}
           </main>
         ) : (
           <main id="conteudo" className="lg:grid lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:items-start lg:gap-10">
@@ -180,7 +171,7 @@ export default function App() {
               />
               <button
                 type="button"
-                className="btn btn-leve mt-8 -ml-3 px-3 text-suave"
+                className="btn btn-leve mt-8 text-suave"
                 onClick={() => {
                   const snapshot = state;
                   dispatch({ type: 'clear' });
@@ -196,7 +187,7 @@ export default function App() {
               </button>
             </section>
 
-            <aside aria-label="Envio" className="mt-10 lg:sticky lg:top-6 lg:mt-0">
+            <aside aria-label="Envio" className="folha mt-10 p-5 sm:p-6 lg:sticky lg:top-6 lg:mt-0">
               <SendPanel
                 settings={state.settings}
                 pageCount={state.pages.length}
@@ -209,7 +200,7 @@ export default function App() {
           </main>
         )}
 
-        <footer className="mt-16 text-sm text-suave">
+        <footer className="mt-16 text-center text-sm text-suave">
           Código aberto. Funciona sem internet depois da primeira visita.
         </footer>
       </div>
@@ -244,7 +235,7 @@ export default function App() {
 
       {dragging && !empty && (
         <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-kraft/30 backdrop-blur-[2px]">
-          <p className="rounded-[3px] bg-papel px-6 py-4 text-lg font-bold shadow-folha-alta">Solte para adicionar as páginas</p>
+          <p className="rounded-2xl bg-papel px-6 py-4 text-lg font-bold shadow-folha-alta">Solte para adicionar as páginas</p>
         </div>
       )}
 
@@ -286,39 +277,6 @@ export default function App() {
 
       <Toast toast={toast} onDismiss={dismiss} />
     </>
-  );
-}
-
-/** Números medidos no próprio app (os mesmos do README). */
-const MEASURED = [
-  { input: 'Foto torta de um comprovante, 8 MP', output: '184 KB, folha A4 endireitada' },
-  { input: 'Frente e verso do RG, 1,7 MB', output: '15 KB em preto e branco' },
-  { input: 'Três fotos e um PDF, 2,5 MB', output: '360 KB, texto do PDF intacto' },
-];
-
-function Measured() {
-  return (
-    <table className="mt-10 hidden w-full max-w-[34rem] border-collapse text-left text-[0.95rem] sm:table">
-      <caption className="mb-2 text-left text-sm text-suave">Medido no próprio Enxuto, num notebook comum:</caption>
-      <thead>
-        <tr className="border-b-2 border-tinta text-[0.8rem]">
-          <th scope="col" className="py-1.5 pr-4 font-bold">
-            Entrou
-          </th>
-          <th scope="col" className="py-1.5 font-bold">
-            Saiu
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {MEASURED.map((m) => (
-          <tr key={m.input} className="border-b border-tinta/30">
-            <td className="py-2.5 pr-4">{m.input}</td>
-            <td className="py-2.5 font-bold">{m.output}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
   );
 }
 

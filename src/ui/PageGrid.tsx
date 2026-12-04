@@ -74,12 +74,11 @@ export function PageGrid({ pages, sources, settings, onMove, onRotate, onEdit, o
               onRemove={onRemove}
             />
           ))}
-          {/* No celular, uma faixa larga; no computador, uma folha em branco ao lado das outras */}
-          <li className="col-span-2 sm:col-span-1">
+          <li>
             <button
               type="button"
               onClick={onAdd}
-              className="flex h-14 w-full items-center justify-center gap-2 rounded-[2px] border-2 border-dashed border-kraft-texto/45 font-bold text-kraft-texto transition-colors hover:border-kraft-texto hover:bg-papel/40 sm:aspect-[3/4] sm:h-auto sm:flex-col"
+              className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-kraft/70 font-semibold text-kraft-texto transition-colors hover:border-kraft hover:bg-kraft/10"
             >
               <Plus width="1.6em" height="1.6em" />
               Adicionar páginas
@@ -128,7 +127,7 @@ function PageCard({
           {...listeners}
           aria-label={`${label}. Arraste para mudar a ordem.`}
           title={label}
-          className={`relative aspect-[3/4] w-full cursor-grab touch-manipulation overflow-hidden rounded-[2px] bg-papel transition-shadow active:cursor-grabbing ${
+          className={`relative aspect-[3/4] w-full cursor-grab touch-manipulation overflow-hidden rounded-md bg-papel transition-shadow active:cursor-grabbing ${
             isDragging ? 'shadow-folha-alta' : 'shadow-folha'
           }`}
         >
@@ -149,23 +148,22 @@ function PageCard({
           )}
         </div>
         {/* Fora da área arrastável: o nome dela, para leitores de tela, já diz isso. */}
-        {/* O número da folha, carimbado no canto como nas folhas de um processo */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1.5 right-1.5 rotate-[4deg] border-[1.5px] border-carimbo bg-papel/85 px-1 text-[0.7rem] leading-tight font-bold text-carimbo tabular-nums sm:top-2 sm:right-2 sm:text-[0.75rem]"
-        >
-          fl. {number}
-        </span>
         {page.autoCropped && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-1.5 left-1.5 -rotate-2 border-[1.5px] border-caneta bg-papel/85 px-1 text-[0.68rem] leading-tight font-bold text-caneta sm:bottom-2 sm:left-2 sm:text-[0.72rem]"
+            className="pointer-events-none absolute right-1.5 bottom-1.5 rounded-full bg-kraft px-1.5 py-px text-[0.66rem] font-bold text-[#2b1d08] sm:right-2 sm:bottom-2 sm:px-2 sm:py-0.5 sm:text-[0.72rem]"
           >
             Endireitada
           </span>
         )}
       </div>
-      <div className="mt-1 -ml-1.5 flex items-center">
+      <div className="mt-1 flex items-center justify-between gap-1">
+        <span
+          aria-hidden="true"
+          className="ml-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-tinta px-1.5 text-xs font-bold text-papel"
+        >
+          {number}
+        </span>
         <div className="flex items-center">
           <ToolButton label={`Girar a página ${number} para a esquerda`} onClick={() => onRotate(page.id, -1)}>
             <RotateLeft />
@@ -192,7 +190,7 @@ function ToolButton({ label, onClick, children }: { label: string; onClick: () =
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="inline-flex size-9 items-center justify-center rounded-[3px] text-suave transition-colors hover:bg-tinta/[0.08] hover:text-tinta"
+      className="inline-flex size-8 items-center justify-center rounded-full text-suave transition-colors hover:bg-tinta/[0.07] hover:text-tinta sm:size-9"
     >
       {children}
     </button>

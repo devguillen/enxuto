@@ -23,8 +23,8 @@ export function Dialog({
 
   const sizing =
     size === 'full'
-      ? 'h-[100dvh] max-h-none w-screen max-w-none sm:h-[calc(100dvh-2rem)] sm:w-[calc(100vw-2rem)] sm:rounded-[4px]'
-      : 'w-[min(28rem,calc(100vw-2rem))] rounded-[4px]';
+      ? 'h-[100dvh] max-h-none w-screen max-w-none sm:h-[calc(100dvh-2rem)] sm:w-[calc(100vw-2rem)] sm:rounded-2xl'
+      : 'w-[min(28rem,calc(100vw-2rem))] rounded-2xl';
 
   return (
     <dialog

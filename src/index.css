@@ -2,11 +2,7 @@
 @import 'tailwindcss';
 
 /*
- * Enxuto: a pasta do processo, o envelope vai-e-vem e o carimbo roxo.
- *
- * O fundo é a pasta de papelão onde ficam as folhas. As opções se marcam
- * como num formulário impresso, com um X de caneta azul no quadradinho.
- * O resultado é carimbado com a tinta roxa de protocolo.
+ * Enxuto: a mesa do escritório, o envelope pardo e o carimbo do cartório.
  *
  * A fonte é a Atkinson Hyperlegible, desenhada para ser lida por quem enxerga
  * mal. Faz sentido num app cujo trabalho é encolher documentos sem deixá-los
@@ -23,12 +19,10 @@
   --color-tinta: var(--tinta);
   --color-suave: var(--suave);
   --color-linha: var(--linha);
-  --color-grade: var(--grade);
   --color-kraft: var(--kraft);
   --color-kraft-escuro: var(--kraft-escuro);
   --color-kraft-claro: var(--kraft-claro);
   --color-kraft-texto: var(--kraft-texto);
-  --color-kraft-tinta: var(--kraft-tinta);
   --color-caneta: var(--caneta);
   --color-caneta-forte: var(--caneta-forte);
   --color-caneta-fundo: var(--caneta-fundo);
@@ -37,55 +31,46 @@
   --color-erro: var(--erro);
   --color-erro-fundo: var(--erro-fundo);
 
-  --shadow-folha: 0 1px 0 rgb(60 45 15 / 0.1), 0 2px 5px -1px rgb(60 45 15 / 0.18);
-  --shadow-folha-alta: 0 2px 3px rgb(40 30 10 / 0.1), 0 20px 42px -14px rgb(40 30 10 / 0.42);
+  --shadow-folha: 0 1px 1px rgb(20 24 30 / 0.06), 0 2px 6px -1px rgb(20 24 30 / 0.12);
+  --shadow-folha-alta: 0 2px 4px rgb(20 24 30 / 0.08), 0 18px 40px -12px rgb(20 24 30 / 0.35);
 }
 
 :root {
-  /* A pasta de papelão */
-  --mesa: #e6d5a8;
+  --mesa: #e8ebee;
   --papel: #ffffff;
-  --tinta: #1b1c20;
-  --suave: #5e5544;
-  --linha: #cbb98a;
-  /* Linhas do formulário impresso */
-  --grade: #1b1c20;
-  /* O envelope vai-e-vem */
-  --kraft: #bd8f52;
-  --kraft-escuro: #9b6e36;
-  --kraft-claro: #cda36c;
-  --kraft-texto: #6b4517;
-  --kraft-tinta: #1d150a;
-  /* Caneta esferográfica azul */
-  --caneta: #1f3ea3;
-  --caneta-forte: #172f80;
-  --caneta-fundo: #e4e9f8;
-  /* Tinta roxa de carimbo */
-  --carimbo: #5b2d92;
-  --carimbo-fundo: #f1eaf9;
-  --erro: #a8241c;
-  --erro-fundo: #fbe7e3;
+  --tinta: #16181c;
+  --suave: #5b616b;
+  --linha: #d6dbe1;
+  --kraft: #c99a5b;
+  --kraft-escuro: #a97b3e;
+  --kraft-claro: #dcb47e;
+  --kraft-texto: #7a5523;
+  --caneta: #2448d8;
+  --caneta-forte: #1a37ad;
+  --caneta-fundo: #e7ecff;
+  --carimbo: #6b3fb5;
+  --carimbo-fundo: #f1ebfb;
+  --erro: #b8321f;
+  --erro-fundo: #fceae6;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --mesa: #1f1b14;
-    --papel: #2a2720;
-    --tinta: #f0eadc;
-    --suave: #b2a993;
-    --linha: #4a4334;
-    --grade: #8f8670;
-    --kraft: #a98048;
-    --kraft-escuro: #8a6534;
-    --kraft-claro: #b88c53;
-    --kraft-texto: #e0c08a;
-    --kraft-tinta: #160f05;
-    --caneta: #a3b6ff;
-    --caneta-forte: #c3cfff;
-    --caneta-fundo: #262f4d;
-    --carimbo: #cfaeff;
-    --carimbo-fundo: #33284a;
+    --mesa: #1b1e23;
+    --papel: #262a31;
+    --tinta: #eceef1;
+    --suave: #a3aab5;
+    --linha: #3a4049;
+    --kraft: #a87e45;
+    --kraft-escuro: #8a6431;
+    --kraft-claro: #bf975c;
+    --kraft-texto: #d9b47c;
+    --caneta: #7d97ff;
+    --caneta-forte: #a4b6ff;
+    --caneta-fundo: #27304f;
+    --carimbo: #b597ee;
+    --carimbo-fundo: #342a4a;
     --erro: #ff8a75;
     --erro-fundo: #4a2620;
     color-scheme: dark;
@@ -122,11 +107,11 @@
 @layer components {
   .folha {
     background: var(--papel);
-    border-radius: 2px;
+    border-radius: 6px;
     box-shadow: var(--shadow-folha);
   }
 
-  /* Botões: retângulos, como os de um formulário. */
+  /* Botões */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -134,8 +119,8 @@
     gap: 0.5rem;
     height: 2.75rem;
     padding-inline: 1.1rem;
-    border-radius: 3px;
-    font-weight: 700;
+    border-radius: 999px;
+    font-weight: 650;
     font-size: 0.98rem;
     white-space: nowrap;
     transition:
@@ -152,36 +137,36 @@
   }
   @media (prefers-color-scheme: dark) {
     .btn-primario {
-      color: #10162e;
+      color: #0f1530;
     }
   }
   .btn-contorno {
-    box-shadow: inset 0 0 0 1.5px var(--tinta);
+    box-shadow: inset 0 0 0 1.5px var(--linha);
     color: var(--tinta);
   }
   .btn-contorno:hover {
-    background: color-mix(in srgb, var(--tinta) 7%, transparent);
+    box-shadow: inset 0 0 0 1.5px var(--suave);
   }
   .btn-leve {
     color: var(--tinta);
   }
   .btn-leve:hover {
-    background: color-mix(in srgb, var(--tinta) 8%, transparent);
+    background: color-mix(in srgb, var(--tinta) 7%, transparent);
   }
   .btn:disabled {
     opacity: 0.45;
   }
 
-  /* Ação pequena (Achar a folha, Imagem inteira) */
+  /* Botões de escolha (segmentado e fichas) */
   .ficha {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    min-height: 2.5rem;
-    padding-inline: 0.75rem;
-    border-radius: 3px;
-    font-size: 0.95rem;
-    font-weight: 650;
+    height: 2.25rem;
+    padding-inline: 0.85rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
     box-shadow: inset 0 0 0 1.5px var(--linha);
     color: var(--tinta);
     transition:
@@ -189,147 +174,52 @@
       box-shadow 120ms;
   }
   .ficha:hover {
-    box-shadow: inset 0 0 0 1.5px var(--tinta);
+    box-shadow: inset 0 0 0 1.5px var(--suave);
   }
-
-  /*
-   * Opção de formulário: "assinale com um X". O quadradinho é impresso em
-   * preto; a escolhida ganha um X de caneta azul, traçado da esquerda para
-   * a direita.
-   */
-  .ficha[role='radio'] {
-    position: relative;
-    gap: 0.55rem;
-    padding: 0 0.6rem 0 0.35rem;
-    box-shadow: none;
-    font-weight: 600;
-  }
-  .ficha[role='radio']:hover {
-    box-shadow: none;
-    background: color-mix(in srgb, var(--tinta) 6%, transparent);
-  }
-  .ficha[role='radio']::before {
-    content: '';
-    flex: none;
-    width: 1.15rem;
-    height: 1.15rem;
-    border: 1.5px solid var(--grade);
-    background: var(--papel);
-  }
-  .ficha[role='radio']::after {
-    content: '';
-    position: absolute;
-    left: 0.15rem;
-    top: 50%;
-    width: 1.55rem;
-    height: 1.55rem;
-    translate: 0 -50%;
-    background: var(--caneta);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M4.5 5.2c4.6 4.2 9.4 9.1 15.2 14.1'/%3E%3Cpath d='M19.4 4.3c-5 4.6-10 9.8-14.6 15.6'/%3E%3C/svg%3E")
-      center / contain no-repeat;
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 160ms ease-out;
-  }
-  .ficha[role='radio'][aria-checked='true']::after {
-    clip-path: inset(0 0 0 0);
-  }
-  .ficha[role='radio'][aria-checked='true'] {
-    color: var(--tinta);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ficha[role='radio']::after {
-      transition: none;
-    }
-  }
-
-  /* Caixa de marcar do formulário, com o mesmo X de caneta das opções */
-  .marca {
-    appearance: none;
-    position: relative;
-    flex: none;
-    width: 1.15rem;
-    height: 1.15rem;
-    border: 1.5px solid var(--grade);
-    background: var(--papel);
-    cursor: pointer;
-  }
-  .marca::after {
-    content: '';
-    position: absolute;
-    inset: -0.3rem;
-    background: var(--caneta);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M4.5 5.2c4.6 4.2 9.4 9.1 15.2 14.1'/%3E%3Cpath d='M19.4 4.3c-5 4.6-10 9.8-14.6 15.6'/%3E%3C/svg%3E")
-      center / contain no-repeat;
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 160ms ease-out;
-  }
-  .marca:checked::after {
-    clip-path: inset(0 0 0 0);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .marca::after {
-      transition: none;
-    }
+  .ficha[aria-pressed='true'],
+  .ficha[aria-checked='true'] {
+    background: var(--caneta-fundo);
+    box-shadow: inset 0 0 0 1.5px var(--caneta);
+    color: var(--caneta-forte);
   }
 
   .campo {
     height: 2.75rem;
     width: 100%;
-    border-radius: 0;
-    padding-inline: 0.15rem;
-    background: transparent;
-    border-bottom: 1.5px solid var(--grade);
+    border-radius: 10px;
+    padding-inline: 0.85rem;
+    background: var(--papel);
+    box-shadow: inset 0 0 0 1.5px var(--linha);
     color: var(--tinta);
-    font-size: 1.02rem;
+    font-size: 1rem;
   }
   .campo:hover {
-    border-bottom-color: var(--caneta);
+    box-shadow: inset 0 0 0 1.5px var(--suave);
   }
   .campo:focus {
     outline: none;
-    border-bottom: 2.5px solid var(--caneta);
+    box-shadow: inset 0 0 0 2px var(--caneta);
   }
 
   .rotulo {
     display: block;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--tinta);
-    margin-bottom: 0.45rem;
-  }
-
-  /*
-   * Formulário impresso: campos em caixas que dividem as bordas, com o
-   * nome do campo no canto de cima.
-   */
-  .formulario {
-    background: var(--papel);
-    box-shadow:
-      var(--shadow-folha),
-      inset 0 0 0 1.5px var(--grade);
-  }
-  .formulario > .campo-caixa + .campo-caixa {
-    border-top: 1px solid var(--grade);
-  }
-  .campo-caixa {
-    padding: 0.7rem 0.9rem 0.9rem;
+    font-size: 0.86rem;
+    font-weight: 650;
+    color: var(--suave);
+    margin-bottom: 0.5rem;
   }
 }
 
-/* O carimbo roxo de protocolo: aparece quando o arquivo cabe no limite. */
+/* O carimbo do cartório: aparece quando o arquivo cabe no limite. */
 .carimbo {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
   color: var(--carimbo);
-  border: 3px double currentColor;
-  border-radius: 4px;
-  padding: 0.15rem 0.6rem 0.2rem;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  padding: 0.1rem 0.7rem 0.15rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
-  line-height: 1;
-  transform: rotate(-7deg);
-  mask-image: radial-gradient(circle at 30% 40%, #000 55%, rgb(0 0 0 / 0.72) 100%);
+  letter-spacing: 0.04em;
+  transform: rotate(-8deg);
+  mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgb(0 0 0 / 0.75) 100%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -339,14 +229,14 @@
   @keyframes carimbar {
     0% {
       opacity: 0;
-      transform: rotate(-7deg) scale(1.9);
+      transform: rotate(-8deg) scale(1.9);
     }
     60% {
       opacity: 1;
-      transform: rotate(-7deg) scale(0.94);
+      transform: rotate(-8deg) scale(0.94);
     }
     100% {
-      transform: rotate(-7deg) scale(1);
+      transform: rotate(-8deg) scale(1);
     }
   }
 }

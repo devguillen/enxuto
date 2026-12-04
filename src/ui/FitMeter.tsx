@@ -20,7 +20,7 @@ export function FitMeter({ processing, limit, multiple }: { processing: Processi
 
   if (processing.status === 'error') {
     return (
-      <p role="alert" className="border-l-4 border-erro bg-erro-fundo p-3.5 text-[0.95rem] text-erro">
+      <p role="alert" className="rounded-xl bg-erro-fundo p-4 text-[0.95rem] text-erro">
         {processing.message}
       </p>
     );
@@ -28,10 +28,9 @@ export function FitMeter({ processing, limit, multiple }: { processing: Processi
 
   if (!result) {
     return (
-      <div aria-live="polite">
-        <p className="rotulo">Tamanho do arquivo</p>
+      <div aria-live="polite" className="rounded-xl bg-mesa/70 p-4">
         <p className="font-semibold">{working && processing.progress ? STAGE_TEXT[processing.progress.stage] : 'Preparando'}…</p>
-        <Ruler fraction={0} working />
+        <Bar fraction={0} working />
       </div>
     );
   }
@@ -42,29 +41,24 @@ export function FitMeter({ processing, limit, multiple }: { processing: Processi
   const key = `${result.size}-${result.fileName}`;
 
   return (
-    <div aria-live="polite" aria-busy={working} className={`transition-opacity ${working ? 'opacity-60' : ''}`}>
-      <p className="rotulo">Tamanho do arquivo</p>
+    <div aria-live="polite" aria-busy={working} className={`rounded-xl p-4 transition-opacity ${working ? 'opacity-60' : ''} ${fits ? 'bg-carimbo-fundo' : 'bg-erro-fundo'}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p
-            className={`text-[2.6rem] leading-none font-extrabold tracking-[-0.03em] ${fits ? '' : 'text-erro'}`}
-            data-testid="result-size"
-          >
+          <p className="text-[2rem] leading-none font-extrabold tracking-tight" data-testid="result-size">
             {formatBytes(result.size)}
           </p>
-          <p className="mt-1.5 text-sm text-suave">
+          <p className="mt-1 text-sm text-suave">
             {multiple ? 'a maior imagem, ' : ''}de {formatBytes(limit)} permitidos
           </p>
         </div>
         {fits && (
-          <span key={key} data-novo={!working} className="carimbo -mt-1 mr-1 text-[1.5rem]" aria-label="Cabe no limite">
-            <span>CABE</span>
-            <span className="mt-0.5 text-[0.55rem] tracking-[0.12em]">no limite</span>
+          <span key={key} data-novo={!working} className="carimbo mt-1 text-[1.35rem]" aria-label="Cabe no limite">
+            CABE
           </span>
         )}
       </div>
 
-      <Ruler fraction={fraction} working={working} over={!fits} />
+      <Bar fraction={fraction} working={working} over={!fits} />
 
       <p className={`mt-3 font-semibold ${fits ? 'text-tinta' : 'text-erro'}`}>
         {fits
@@ -93,32 +87,20 @@ function legibilityText(result: Result): string {
   return `${LEGIBILITY_TEXT[result.legibility]}${dpi}`;
 }
 
-/**
- * A régua: o tamanho do arquivo medido contra o limite do site. A escala vai
- * até o maior entre os dois, com o limite sempre marcado.
- */
-function Ruler({ fraction, working, over = false }: { fraction: number; working: boolean; over?: boolean }) {
-  const scale = Math.max(1, fraction) * 1.08;
+function Bar({ fraction, working, over = false }: { fraction: number; working: boolean; over?: boolean }) {
+  // A escala vai até o maior entre o limite e o arquivo, com o limite sempre marcado.
+  const scale = Math.max(1, fraction) * 1.06;
   const fill = Math.min(fraction / scale, 1);
   const mark = 1 / scale;
   return (
-    <div aria-hidden="true" className="relative mt-4 h-11">
-      <span className="absolute top-0 pr-1.5 text-[0.72rem] font-bold" style={{ right: `${(1 - mark) * 100}%` }}>
-        limite
-      </span>
-      <div className="absolute inset-x-0 top-[1.15rem] h-3 bg-mesa/70">
-        <div
-          className={`h-full transition-[width] duration-500 ease-out motion-reduce:transition-none ${over ? 'bg-erro' : 'bg-caneta'} ${
-            working && fraction === 0 ? 'w-1/3 animate-pulse' : ''
-          }`}
-          style={fraction > 0 ? { width: `${fill * 100}%` } : undefined}
-        />
-      </div>
+    <div className="relative mt-4 h-2.5 rounded-full bg-papel" role="presentation">
       <div
-        className="absolute inset-x-0 bottom-0 h-2 border-t border-grade"
-        style={{ backgroundImage: 'repeating-linear-gradient(90deg, var(--grade) 0 1px, transparent 1px 5%)' }}
+        className={`absolute inset-y-0 left-0 rounded-full transition-[width] duration-500 ease-out motion-reduce:transition-none ${
+          over ? 'bg-erro' : 'bg-carimbo'
+        } ${working && fraction === 0 ? 'w-1/3 animate-pulse' : ''}`}
+        style={fraction > 0 ? { width: `${fill * 100}%` } : undefined}
       />
-      <div className="absolute top-4 bottom-0 w-0.5 bg-tinta" style={{ left: `calc(${mark * 100}% - 1px)` }} />
+      <div className="absolute -top-1.5 -bottom-1.5 w-0.5 rounded bg-tinta" style={{ left: `calc(${mark * 100}% - 1px)` }} title="Limite do site" />
     </div>
   );
 }
