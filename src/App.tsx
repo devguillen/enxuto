@@ -180,7 +180,7 @@ export default function App() {
               />
               <button
                 type="button"
-                className="btn btn-leve mt-8 text-suave"
+                className="btn btn-leve mt-8 -ml-3 px-3 text-suave"
                 onClick={() => {
                   const snapshot = state;
                   dispatch({ type: 'clear' });
