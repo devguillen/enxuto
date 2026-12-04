@@ -136,7 +136,7 @@ O OpenCV para navegador tem ~8 MB. A detecção do Enxuto, com a geometria e a c
 - **React 19** + **TypeScript** (estrito) + **Vite** + **Tailwind CSS 4**
 - **Web Worker** com **Comlink**, **pdf-lib** (escrita), **pdf.js** (leitura, carregado sob demanda), **fflate**, **dnd-kit**
 - **Vitest**: 125 testes unitários, com imagens sintéticas e projeção de câmera pinhole
-- **Playwright**: 17 testes ponta a ponta no build de produção, desktop e celular, conferindo os arquivos baixados com pdf-lib
+- **Playwright**: 18 testes ponta a ponta no build de produção, desktop e celular, conferindo os arquivos baixados com pdf-lib
 - **PWA** com Workbox; **GitHub Actions** com lint, tipos, testes e deploy no GitHub Pages
 
 ## Rodando na sua máquina
