@@ -385,7 +385,7 @@ function ResultPreview({ page, settings, result }: { page: Page; settings: Setti
 
   const odd = result.turns % 2 === 1;
   return (
-    <div className="relative flex aspect-[3/4] w-44 items-center justify-center overflow-hidden rounded-md bg-papel shadow-folha">
+    <div className="relative flex aspect-[3/4] w-44 items-center justify-center overflow-hidden rounded-[2px] bg-papel shadow-folha">
       {url && (
         <img
           src={url}

@@ -31,7 +31,7 @@ export function Toast({ toast, onDismiss }: { toast: ToastMessage | null; onDism
         <div
           key={toast.id}
           role={toast.tone === 'erro' ? 'alert' : 'status'}
-          className={`pointer-events-auto flex max-w-lg items-center gap-4 rounded-2xl px-5 py-3.5 text-[0.95rem] shadow-folha-alta ${
+          className={`pointer-events-auto flex max-w-lg items-center gap-4 rounded-[3px] px-5 py-3.5 text-[0.95rem] shadow-folha-alta ${
             toast.tone === 'erro' ? 'bg-erro text-white' : 'bg-tinta text-papel'
           }`}
         >
