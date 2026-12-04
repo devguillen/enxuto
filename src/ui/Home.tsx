@@ -16,10 +16,9 @@ interface Props {
 }
 
 /**
- * A tela inicial. À esquerda, o que fazer, na ordem em que se faz: dizer o
- * limite que o site pede e escolher os arquivos. À direita, o antes e o
- * depois de verdade: uma foto torta de celular e o PDF que o Enxuto fez dela,
- * carimbado.
+ * A tela inicial. À esquerda, o limite que o site pede e os arquivos; à
+ * direita, o antes e o depois de verdade: uma foto torta de celular e o PDF
+ * que o Enxuto fez dela, carimbado.
  */
 export function Home({ limit, onLimit, onOpenFiles, onOpenCamera, onSample, loadingSample }: Props) {
   return (
@@ -33,43 +32,50 @@ export function Home({ limit, onLimit, onOpenFiles, onOpenCamera, onSample, load
           navegador: nenhum arquivo é enviado para a internet.
         </p>
 
-        <ol className="mt-10 space-y-8">
-          <li>
-            <Step number={1}>Qual o limite do site?</Step>
-            <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Limite do site">
-              {COMMON_LIMITS.map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  role="radio"
-                  aria-checked={limit === l}
-                  className="ficha"
-                  onClick={() => onLimit(l)}
-                >
-                  {formatBytes(l)}
-                </button>
-              ))}
-            </div>
-            <p className="mt-2 text-sm text-suave">Procure no site algo como “tamanho máximo: 2 MB”. Dá para mudar depois.</p>
-          </li>
-          <li>
-            <Step number={2}>Escolha os documentos</Step>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <button type="button" className="btn btn-primario h-12 px-5 text-[1.02rem]" onClick={onOpenFiles}>
-                <Plus />
-                Escolher fotos ou PDFs
+        <div className="mt-10">
+          <p id="limite-inicio" className="text-sm font-bold">
+            O site aceita até
+          </p>
+          {/* Um controle só, como numa ferramenta: o limite fica escolhido para os arquivos que vierem. */}
+          <div
+            role="radiogroup"
+            aria-label="Limite do site"
+            aria-describedby="limite-inicio"
+            className="mt-2 grid grid-cols-3 gap-1 rounded-[1.35rem] bg-papel p-1 shadow-folha sm:inline-grid sm:grid-flow-col sm:grid-cols-none sm:rounded-full"
+          >
+            {COMMON_LIMITS.map((l) => (
+              <button
+                key={l}
+                type="button"
+                role="radio"
+                aria-checked={limit === l}
+                onClick={() => onLimit(l)}
+                className={`h-10 rounded-full px-3.5 text-[0.95rem] font-bold whitespace-nowrap transition-colors ${
+                  limit === l ? 'bg-tinta text-papel' : 'text-suave hover:bg-mesa hover:text-tinta'
+                }`}
+              >
+                {formatBytes(l)}
               </button>
-              <button type="button" className="btn btn-contorno h-12 sm:hidden" onClick={onOpenCamera}>
-                <Camera />
-                Fotografar
-              </button>
-            </div>
-            <p className="mt-2 text-sm text-suave">
-              JPG, PNG, foto de iPhone (HEIC) e PDF, mesmo com senha.
-              <span className="hidden sm:inline"> Também dá para arrastar para esta página ou colar um print com Ctrl+V.</span>
-            </p>
-          </li>
-        </ol>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          <button type="button" className="btn btn-primario h-12 w-full px-5 text-[1.02rem] sm:w-auto" onClick={onOpenFiles}>
+            <Plus />
+            Escolher fotos ou PDFs
+          </button>
+          <button type="button" className="btn btn-contorno h-12 grow sm:hidden" onClick={onOpenCamera}>
+            <Camera />
+            Fotografar
+          </button>
+          <button type="button" className="btn btn-leve h-12 grow px-4 text-caneta-forte sm:grow-0" onClick={onSample} disabled={loadingSample}>
+            {loadingSample ? 'Abrindo a foto…' : 'Testar com uma foto de exemplo'}
+          </button>
+        </div>
+        <p className="mt-3 text-sm text-suave">
+          JPG, PNG, HEIC e PDF, mesmo com senha.<span className="hidden sm:inline"> Ou arraste para qualquer lugar da página.</span>
+        </p>
       </div>
 
       <figure>
@@ -106,31 +112,9 @@ export function Home({ limit, onLimit, onOpenFiles, onOpenCamera, onSample, load
           </p>
         </div>
         <figcaption className="mt-7 text-sm text-suave lg:text-right">
-          Feito aqui mesmo, com limite de 200 KB.{' '}
-          <button
-            type="button"
-            className="font-bold text-caneta-forte underline decoration-1 underline-offset-4 hover:decoration-2 disabled:opacity-60"
-            onClick={onSample}
-            disabled={loadingSample}
-          >
-            {loadingSample ? 'Abrindo a foto…' : 'Testar com esta foto'}
-          </button>
+          O PDF foi feito pelo Enxuto a partir da foto, com limite de 200 KB.
         </figcaption>
       </figure>
     </div>
-  );
-}
-
-function Step({ number, children }: { number: number; children: React.ReactNode }) {
-  return (
-    <h2 className="flex items-center gap-2.5 text-[1.15rem] font-bold">
-      <span
-        aria-hidden="true"
-        className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-tinta text-sm font-bold text-papel"
-      >
-        {number}
-      </span>
-      {children}
-    </h2>
   );
 }
