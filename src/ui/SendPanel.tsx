@@ -1,13 +1,11 @@
 import { useId, useState, type ReactNode } from 'react';
-import { formatBytes, KB, MB, parseSize } from '../core/bytes';
+import { COMMON_LIMITS as LIMITS, formatBytes, KB, parseSize } from '../core/bytes';
 import type { ColorMode } from '../core/filters';
 import type { Settings } from '../engine/types';
 import { FitMeter } from './FitMeter';
 import { Download, Eye } from './icons';
 import type { Processing } from './useProcessing';
 import type { Download as DownloadInfo } from './useDownload';
-
-const LIMITS = [200 * KB, 500 * KB, 1 * MB, 2 * MB, 5 * MB, 10 * MB];
 
 const COLORS: { value: ColorMode; label: string; hint: string }[] = [
   { value: 'original', label: 'Como está', hint: 'Mantém as cores. Fotos de documentos endireitadas ganham realce automático.' },

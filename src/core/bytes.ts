@@ -9,6 +9,9 @@
 export const KB = 1000;
 export const MB = 1000 * KB;
 
+/** Os limites que os sites mais pedem. */
+export const COMMON_LIMITS = [200 * KB, 500 * KB, 1 * MB, 2 * MB, 5 * MB, 10 * MB];
+
 const decimal = (digits: number) => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: digits });
 
 /** "980 bytes", "512 KB", "1,84 MB", "2 MB" (sem zeros sobrando). */
