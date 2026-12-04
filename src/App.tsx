@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
-import { formatBytes } from './core/bytes';
+import { formatBytes, KB } from './core/bytes';
 import { importFiles } from './state/importFiles';
 import { initialState, reducer, saveSettings } from './state/store';
-import { Envelope } from './ui/Envelope';
 import { useFilePickers } from './ui/useFilePickers';
 import { Download, Lock } from './ui/icons';
+import { Home, SAMPLE } from './ui/Home';
 import { PageGrid } from './ui/PageGrid';
 import { PasswordDialog } from './ui/PasswordDialog';
 import { PreviewDialog } from './ui/PreviewDialog';
@@ -29,6 +29,7 @@ export default function App() {
   const [password, setPassword] = useState<PasswordRequest | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [previewing, setPreviewing] = useState(false);
+  const [loadingSample, setLoadingSample] = useState(false);
 
   useEffect(() => saveSettings(state.settings), [state.settings]);
 
@@ -105,7 +106,23 @@ export default function App() {
     };
   }, [addFiles]);
 
-  const { inputs, openFiles } = useFilePickers((files) => void addFiles(files));
+  const { inputs, openFiles, openCamera } = useFilePickers((files) => void addFiles(files));
+
+  // A mesma foto do antes e depois da tela inicial, com o mesmo limite.
+  const loadSample = async () => {
+    setLoadingSample(true);
+    try {
+      const response = await fetch(SAMPLE.url);
+      if (!response.ok) throw new Error(String(response.status));
+      const blob = await response.blob();
+      dispatch({ type: 'settings', patch: { limit: 200 * KB } });
+      await addFiles([new File([blob], SAMPLE.name, { type: 'image/jpeg' })]);
+    } catch {
+      show('Não consegui abrir a foto de exemplo. Confira a internet e tente de novo.', { tone: 'erro' });
+    } finally {
+      setLoadingSample(false);
+    }
+  };
 
   const removePage = (id: string) => {
     const index = state.pages.findIndex((p) => p.id === id);
@@ -140,14 +157,14 @@ export default function App() {
 
         {empty ? (
           <main id="conteudo">
-            <h1 className="mx-auto mt-4 max-w-[38rem] text-center text-[2.2rem] leading-[1.06] font-extrabold tracking-tight text-balance sm:text-[3.1rem]">
-              Seus documentos no tamanho que o site pede
-            </h1>
-            <p className="mx-auto mt-4 max-w-[36rem] text-center text-[1.08rem] leading-relaxed text-pretty text-suave">
-              Junte fotos e PDFs, endireite o que foi fotografado torto e comprima até caber no limite. Tudo acontece
-              aqui, no navegador: nenhum arquivo é enviado para a internet.
-            </p>
-            <Envelope open={dragging} onFiles={(files) => void addFiles(files)} />
+            <Home
+              limit={state.settings.limit}
+              onLimit={(limit) => dispatch({ type: 'settings', patch: { limit } })}
+              onOpenFiles={openFiles}
+              onOpenCamera={openCamera}
+              onSample={() => void loadSample()}
+              loadingSample={loadingSample}
+            />
             {importing && <ImportingNote {...importing} />}
           </main>
         ) : (
@@ -234,9 +251,11 @@ export default function App() {
         </div>
       )}
 
-      {dragging && !empty && (
+      {dragging && (
         <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-kraft/30 backdrop-blur-[2px]">
-          <p className="rounded-2xl bg-papel px-6 py-4 text-lg font-bold shadow-folha-alta">Solte para adicionar as páginas</p>
+          <p className="rounded-2xl bg-papel px-6 py-4 text-lg font-bold shadow-folha-alta">
+            {empty ? 'Solte para começar' : 'Solte para adicionar as páginas'}
+          </p>
         </div>
       )}
 
