@@ -198,3 +198,13 @@ test.describe('tela inicial', () => {
     expect(file.bytes.length).toBeLessThanOrEqual(200_000);
   });
 });
+
+test('a fita do topo volta ao início, com desfazer', async ({ page }) => {
+  await page.goto('/');
+  await addFiles(page, 'contrato.pdf');
+  await expect(page.getByRole('heading', { name: '3 páginas' })).toBeVisible();
+  await page.getByRole('link', { name: 'Enxuto: voltar ao início' }).click();
+  await expect(page.getByRole('heading', { name: 'Seus documentos no tamanho que o site pede' })).toBeVisible();
+  await page.getByRole('button', { name: 'Desfazer' }).click();
+  await expect(page.getByRole('heading', { name: '3 páginas' })).toBeVisible();
+});
