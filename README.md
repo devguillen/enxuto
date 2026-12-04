@@ -125,17 +125,27 @@ O OpenCV para navegador tem ~8 MB. A detecção do Enxuto, com a geometria e a c
 
 ### 6. Acessibilidade
 
-- O [axe](e2e/privacidade.spec.ts) roda no CI e não encontra violações das WCAG 2.1 AA.
+- O [axe](e2e/privacidade.spec.ts) roda no CI, nos temas claro e escuro, e não encontra violações das WCAG 2.1 AA.
 - As páginas podem ser **reordenadas pelo teclado**, com anúncios em português para leitores de tela. Os cantos do recorte são *sliders* acessíveis que andam com as setas (Shift anda 10 px).
 - A fonte é a **Atkinson Hyperlegible**, do Braille Institute, desenhada para quem enxerga mal. O zero cortado (Ø) é de propósito: ele não se confunde com a letra O. Faz sentido num app cujo trabalho é encolher documentos sem deixá-los ilegíveis.
 - O app tem tema escuro, respeita *reduced motion* e oferece "desfazer" para cada exclusão.
+
+### 7. O visual: a pasta do processo
+
+Quem manda documento para o RH, a faculdade ou o INSS está, na prática, montando um processo. O visual vem desse mundo, e não de um kit de componentes:
+
+- O fundo é a **pasta de papelão** do processo, e o nome do app fica na etiqueta da aba.
+- A tela inicial é um **envelope vai-e-vem**, aquele pardo de repartição com a tabela de destinatários impressa: cada envio risca a linha anterior ("RH, admissão, máx. 1 MB"), e a linha em branco é a sua. Ao arrastar um arquivo, uma folha desce para dentro dele e aparece pelos furos.
+- Cada página ganha o carimbo **"fl. 1"** no canto, como as folhas numeradas de um processo.
+- As opções são um **formulário impresso**: campos em caixas que dividem as bordas, e a escolha marcada com um X de caneta azul no quadradinho.
+- O tamanho final é medido numa **régua** contra o limite do site e, quando cabe, recebe o **carimbo roxo** de protocolo.
 
 ## Stack
 
 - **React 19** + **TypeScript** (estrito) + **Vite** + **Tailwind CSS 4**
 - **Web Worker** com **Comlink**, **pdf-lib** (escrita), **pdf.js** (leitura, carregado sob demanda), **fflate**, **dnd-kit**
 - **Vitest**: 125 testes unitários, com imagens sintéticas e projeção de câmera pinhole
-- **Playwright**: 15 testes ponta a ponta no build de produção, desktop e celular, conferindo os arquivos baixados com pdf-lib
+- **Playwright**: 16 testes ponta a ponta no build de produção, desktop e celular, conferindo os arquivos baixados com pdf-lib
 - **PWA** com Workbox; **GitHub Actions** com lint, tipos, testes e deploy no GitHub Pages
 
 ## Rodando na sua máquina
