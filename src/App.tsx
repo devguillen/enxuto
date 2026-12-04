@@ -4,6 +4,7 @@ import { importFiles } from './state/importFiles';
 import { initialState, reducer, saveSettings } from './state/store';
 import { useFilePickers } from './ui/useFilePickers';
 import { Download, Lock } from './ui/icons';
+import { Bookmark } from './ui/Bookmark';
 import { Home, SAMPLE } from './ui/Home';
 import { PageGrid } from './ui/PageGrid';
 import { PasswordDialog } from './ui/PasswordDialog';
@@ -132,6 +133,18 @@ export default function App() {
     show(`Página ${index + 1} retirada.`, { action: { label: 'Desfazer', run: () => dispatch({ type: 'restore', page, index }) } });
   };
 
+  // "Começar de novo" e a fita do topo fazem o mesmo, com desfazer.
+  const startOver = () => {
+    const snapshot = state;
+    dispatch({ type: 'clear' });
+    show('Tudo limpo.', {
+      action: {
+        label: 'Desfazer',
+        run: () => dispatch({ type: 'add', sources: Object.values(snapshot.sources), pages: snapshot.pages }),
+      },
+    });
+  };
+
   const empty = state.pages.length === 0;
   const result = processing.status === 'done' ? processing.result : null;
   const download = useDownload(result, state.settings.fileName, state.settings.format);
@@ -139,17 +152,26 @@ export default function App() {
   return (
     <>
       {inputs}
-      <div className="mx-auto max-w-[1240px] px-4 pb-28 sm:px-6 lg:pb-16">
-        <header className="flex items-center justify-between gap-4 py-5">
-          <a href="./" className="text-[1.45rem] font-extrabold tracking-tight">
-            Enxuto
-          </a>
-          {empty ? (
-            <a className="text-sm font-bold text-suave underline-offset-4 hover:text-tinta hover:underline" href="https://github.com/devguillen/enxuto">
-              Código aberto no GitHub
-            </a>
-          ) : (
-            <p className="flex items-center gap-1.5 text-sm text-suave">
+      {empty ? (
+        <Home
+          limit={state.settings.limit}
+          onLimit={(limit) => dispatch({ type: 'settings', patch: { limit } })}
+          onOpenFiles={openFiles}
+          onOpenCamera={openCamera}
+          onSample={() => void loadSample()}
+          loadingSample={loadingSample}
+          status={importing ? importingText(importing) : null}
+        />
+      ) : (
+        <div className="mx-auto max-w-[1240px] px-4 pb-28 sm:px-6 lg:pb-16">
+          <header className="flex items-start justify-between gap-4 pb-5">
+            <Bookmark
+              onClick={(e) => {
+                e.preventDefault();
+                startOver();
+              }}
+            />
+            <p className="flex items-center gap-1.5 pt-5 text-sm text-suave">
               <Lock />
               <span>
                 <span className="hidden sm:inline">Seus arquivos </span>
@@ -158,22 +180,8 @@ export default function App() {
                 <span className="sm:hidden">sai</span> deste aparelho
               </span>
             </p>
-          )}
-        </header>
+          </header>
 
-        {empty ? (
-          <main id="conteudo">
-            <Home
-              limit={state.settings.limit}
-              onLimit={(limit) => dispatch({ type: 'settings', patch: { limit } })}
-              onOpenFiles={openFiles}
-              onOpenCamera={openCamera}
-              onSample={() => void loadSample()}
-              loadingSample={loadingSample}
-            />
-            {importing && <ImportingNote {...importing} />}
-          </main>
-        ) : (
           <main id="conteudo" className="lg:grid lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:items-start lg:gap-10">
             <section aria-labelledby="titulo-paginas">
               <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -193,20 +201,7 @@ export default function App() {
                 onRemove={removePage}
                 onAdd={openFiles}
               />
-              <button
-                type="button"
-                className="btn btn-leve mt-8 text-suave"
-                onClick={() => {
-                  const snapshot = state;
-                  dispatch({ type: 'clear' });
-                  show('Tudo limpo.', {
-                    action: {
-                      label: 'Desfazer',
-                      run: () => dispatch({ type: 'add', sources: Object.values(snapshot.sources), pages: snapshot.pages }),
-                    },
-                  });
-                }}
-              >
+              <button type="button" className="btn btn-leve mt-8 text-suave" onClick={startOver}>
                 Começar de novo
               </button>
             </section>
@@ -222,12 +217,12 @@ export default function App() {
               />
             </aside>
           </main>
-        )}
 
-        <footer className="mt-16 text-center text-sm text-suave">
-          Código aberto. Funciona sem internet depois da primeira visita.
-        </footer>
-      </div>
+          <footer className="mt-16 text-center text-sm text-suave">
+            Código aberto. Funciona sem internet depois da primeira visita.
+          </footer>
+        </div>
+      )}
 
       {/* No celular, o resultado e o botão de baixar ficam sempre à mão. */}
       {!empty && (
@@ -306,10 +301,14 @@ export default function App() {
   );
 }
 
-function ImportingNote({ done, total }: { done: number; total: number }) {
+function importingText({ done, total }: { done: number; total: number }) {
+  return `Abrindo ${total === 1 ? 'o arquivo' : `os arquivos (${Math.min(done + 1, total)} de ${total})`}…`;
+}
+
+function ImportingNote(progress: { done: number; total: number }) {
   return (
     <p role="status" className="mt-4 mb-4 text-center font-medium text-suave">
-      Abrindo {total === 1 ? 'o arquivo' : `os arquivos (${Math.min(done + 1, total)} de ${total})`}…
+      {importingText(progress)}
     </p>
   );
 }
