@@ -42,14 +42,17 @@ test('funciona sem internet depois da primeira visita', async ({ page, context }
   await expect(page.getByText('CABE', { exact: true })).toBeVisible();
 });
 
-test('sem problemas de acessibilidade (WCAG 2.1 AA) na tela inicial e com páginas', async ({ page }) => {
-  await page.goto('/');
-  const check = async () => {
-    const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-    return result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
-  };
-  expect(await check()).toEqual([]);
-  await addFiles(page, 'foto-comprovante.jpg', 'contrato.pdf');
-  await waitForResult(page);
-  expect(await check()).toEqual([]);
-});
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`sem problemas de acessibilidade (WCAG 2.1 AA) na tela inicial e com páginas, tema ${colorScheme === 'light' ? 'claro' : 'escuro'}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto('/');
+    const check = async () => {
+      const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      return result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
+    };
+    expect(await check()).toEqual([]);
+    await addFiles(page, 'foto-comprovante.jpg', 'contrato.pdf');
+    await waitForResult(page);
+    expect(await check()).toEqual([]);
+  });
+}
