@@ -151,7 +151,7 @@ function PageCard({
         {page.autoCropped && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute right-1.5 bottom-1.5 rounded-full bg-kraft px-1.5 py-px text-[0.66rem] font-bold text-[#2b1d08] sm:right-2 sm:bottom-2 sm:px-2 sm:py-0.5 sm:text-[0.72rem]"
+            className="pointer-events-none absolute right-1.5 bottom-1.5 rounded-full bg-kraft px-1.5 py-px text-[0.66rem] font-bold text-[#1a1206] sm:right-2 sm:bottom-2 sm:px-2 sm:py-0.5 sm:text-[0.72rem]"
           >
             Endireitada
           </span>
