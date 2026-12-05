@@ -163,64 +163,71 @@ export default function App() {
           status={importing ? importingText(importing) : null}
         />
       ) : (
-        <div className="mx-auto max-w-[1240px] px-4 pb-28 sm:px-6 lg:pb-16">
-          <header className="flex items-start justify-between gap-4 pb-5">
-            <Bookmark
-              onClick={(e) => {
-                e.preventDefault();
-                startOver();
-              }}
+        // Tela inteira, sem rolagem da página no computador: as folhas rolam por dentro
+        // só quando são muitas, e o painel de envio ocupa toda a altura à direita.
+        <div className="lg:grid lg:h-dvh lg:grid-cols-[minmax(0,1fr)_clamp(30rem,44vw,44rem)]">
+          <div className="flex flex-col px-4 sm:px-6 lg:min-h-0 lg:px-[clamp(2rem,4vw,4.5rem)]">
+            <header className="flex items-start justify-between gap-4 pb-5">
+              <Bookmark
+                onClick={(e) => {
+                  e.preventDefault();
+                  startOver();
+                }}
+              />
+              <p className="flex items-center gap-1.5 pt-5 text-sm text-suave">
+                <Lock />
+                <span>
+                  <span className="hidden sm:inline">Seus arquivos </span>
+                  <span className="sm:hidden">Nada </span>
+                  <span className="hidden sm:inline">não saem</span>
+                  <span className="sm:hidden">sai</span> deste aparelho
+                </span>
+              </p>
+            </header>
+
+            <main id="conteudo" className="lg:-mx-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:px-3 lg:pt-1 lg:pb-6">
+              <section aria-labelledby="titulo-paginas">
+                <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h1 id="titulo-paginas" className="text-[1.6rem] font-extrabold tracking-tight">
+                    {state.pages.length} {state.pages.length === 1 ? 'página' : 'páginas'}
+                  </h1>
+                  <p className="text-sm text-suave">Arraste para mudar a ordem. Ela é a ordem do arquivo.</p>
+                </div>
+                {importing && <ImportingNote {...importing} />}
+                <PageGrid
+                  pages={state.pages}
+                  sources={state.sources}
+                  settings={state.settings}
+                  onMove={(from, to) => dispatch({ type: 'move', from, to })}
+                  onRotate={(id, by) => dispatch({ type: 'rotate', id, by })}
+                  onEdit={setEditing}
+                  onRemove={removePage}
+                  onAdd={openFiles}
+                />
+                <button type="button" className="btn btn-leve mt-8 text-suave" onClick={startOver}>
+                  Começar de novo
+                </button>
+              </section>
+            </main>
+
+            <footer className="hidden py-4 text-sm text-suave lg:block">
+              Código aberto. Funciona sem internet depois da primeira visita.
+            </footer>
+          </div>
+
+          <aside
+            aria-label="Envio"
+            className="@container folha mx-4 mt-10 mb-28 p-5 sm:mx-6 sm:p-6 lg:m-0 lg:h-dvh lg:overflow-y-auto lg:rounded-none lg:px-[clamp(1.75rem,2.6vw,2.75rem)] lg:py-[clamp(1rem,2.6vh,2rem)] lg:shadow-[-1px_0_0_var(--linha),-28px_0_60px_-40px_rgb(20_24_30/0.35)]"
+          >
+            <SendPanel
+              settings={state.settings}
+              pageCount={state.pages.length}
+              processing={processing}
+              download={download}
+              onChange={(patch) => dispatch({ type: 'settings', patch })}
+              onPreview={() => setPreviewing(true)}
             />
-            <p className="flex items-center gap-1.5 pt-5 text-sm text-suave">
-              <Lock />
-              <span>
-                <span className="hidden sm:inline">Seus arquivos </span>
-                <span className="sm:hidden">Nada </span>
-                <span className="hidden sm:inline">não saem</span>
-                <span className="sm:hidden">sai</span> deste aparelho
-              </span>
-            </p>
-          </header>
-
-          <main id="conteudo" className="lg:grid lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:items-start lg:gap-10">
-            <section aria-labelledby="titulo-paginas">
-              <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h1 id="titulo-paginas" className="text-[1.6rem] font-extrabold tracking-tight">
-                  {state.pages.length} {state.pages.length === 1 ? 'página' : 'páginas'}
-                </h1>
-                <p className="text-sm text-suave">Arraste para mudar a ordem. Ela é a ordem do arquivo.</p>
-              </div>
-              {importing && <ImportingNote {...importing} />}
-              <PageGrid
-                pages={state.pages}
-                sources={state.sources}
-                settings={state.settings}
-                onMove={(from, to) => dispatch({ type: 'move', from, to })}
-                onRotate={(id, by) => dispatch({ type: 'rotate', id, by })}
-                onEdit={setEditing}
-                onRemove={removePage}
-                onAdd={openFiles}
-              />
-              <button type="button" className="btn btn-leve mt-8 text-suave" onClick={startOver}>
-                Começar de novo
-              </button>
-            </section>
-
-            <aside aria-label="Envio" className="folha mt-10 p-5 sm:p-6 lg:sticky lg:top-6 lg:mt-0">
-              <SendPanel
-                settings={state.settings}
-                pageCount={state.pages.length}
-                processing={processing}
-                download={download}
-                onChange={(patch) => dispatch({ type: 'settings', patch })}
-                onPreview={() => setPreviewing(true)}
-              />
-            </aside>
-          </main>
-
-          <footer className="mt-16 text-center text-sm text-suave">
-            Código aberto. Funciona sem internet depois da primeira visita.
-          </footer>
+          </aside>
         </div>
       )}
 
