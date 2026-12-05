@@ -31,26 +31,54 @@ export function SendPanel({ settings, pageCount, processing, download, onChange,
     extension === '.zip' ? `Baixar ${pageCount} imagens (.zip)` : extension === '.jpg' ? 'Baixar imagem' : 'Baixar PDF';
 
   return (
-    <div className="space-y-6">
+    <div className="flex min-h-full flex-col gap-6 lg:gap-[clamp(0.75rem,2.2vh,1.6rem)]">
       <LimitField limit={settings.limit} onChange={(limit) => onChange({ limit })} />
 
-      <Field label="Formato">
-        <Segmented
-          name="formato"
-          value={settings.format}
-          options={[
-            { value: 'pdf', label: 'PDF único' },
-            { value: 'jpg', label: 'Imagem JPG' },
-          ]}
-          onChange={(format) => onChange({ format })}
-        />
-        {settings.format === 'jpg' && pageCount > 1 && (
-          <Hint>Cada página vira uma imagem, e cada uma respeita o limite sozinha. Elas vêm juntas num .zip.</Hint>
+      {/* Formato e folha lado a lado quando o painel é largo */}
+      <div className="grid gap-6 @[27rem]:grid-cols-2 @[27rem]:gap-5">
+        <Field label="Formato">
+          <Segmented
+            name="formato"
+            value={settings.format}
+            options={[
+              { value: 'pdf', label: 'PDF único' },
+              { value: 'jpg', label: 'Imagem JPG' },
+            ]}
+            onChange={(format) => onChange({ format })}
+          />
+          {settings.format === 'jpg' && pageCount > 1 && (
+            <Hint>Cada página vira uma imagem, e cada uma respeita o limite sozinha. Elas vêm juntas num .zip.</Hint>
+          )}
+        </Field>
+
+        {settings.format === 'pdf' && (
+          <Field label="Folha">
+            <Segmented
+              name="folha"
+              value={settings.page}
+              options={[
+                { value: 'a4', label: 'A4' },
+                { value: 'fit', label: 'Do tamanho da imagem' },
+              ]}
+              onChange={(page) => onChange({ page })}
+            />
+            {settings.page === 'a4' && (
+              <label className="mt-3 flex cursor-pointer items-center gap-2.5 text-[0.95rem]">
+                <input
+                  type="checkbox"
+                  className="size-[1.15rem] shrink-0 accent-[var(--caneta)]"
+                  checked={settings.perSheet === 2}
+                  onChange={(e) => onChange({ perSheet: e.target.checked ? 2 : 1 })}
+                />
+                Duas imagens por folha (frente e verso)
+              </label>
+            )}
+          </Field>
         )}
-      </Field>
+      </div>
 
       <Field label="Cores">
-        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Cores">
+        <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Cores">
           {COLORS.map((c) => (
             <button
               key={c.value}
@@ -64,55 +92,38 @@ export function SendPanel({ settings, pageCount, processing, download, onChange,
             </button>
           ))}
         </div>
-        <Hint>{COLORS.find((c) => c.value === settings.color)?.hint}</Hint>
+        <Hint secondary>{COLORS.find((c) => c.value === settings.color)?.hint}</Hint>
       </Field>
-
-      {settings.format === 'pdf' && (
-        <Field label="Folha">
-          <Segmented
-            name="folha"
-            value={settings.page}
-            options={[
-              { value: 'a4', label: 'A4' },
-              { value: 'fit', label: 'Do tamanho da imagem' },
-            ]}
-            onChange={(page) => onChange({ page })}
-          />
-          {settings.page === 'a4' && (
-            <label className="mt-3 flex cursor-pointer items-center gap-2.5 text-[0.95rem]">
-              <input
-                type="checkbox"
-                className="size-[1.15rem] accent-[var(--caneta)]"
-                checked={settings.perSheet === 2}
-                onChange={(e) => onChange({ perSheet: e.target.checked ? 2 : 1 })}
-              />
-              Duas imagens por folha (frente e verso)
-            </label>
-          )}
-        </Field>
-      )}
 
       <NameField value={settings.fileName} extension={extension} onChange={(fileName) => onChange({ fileName })} />
 
-      <div className="space-y-3 border-t border-linha pt-6">
+      {/* O resultado fica embaixo, sempre à vista no computador */}
+      <div className="space-y-3 border-t border-linha pt-6 lg:mt-auto lg:pt-[clamp(0.75rem,2.2vh,1.5rem)]">
         <FitMeter processing={processing} limit={settings.limit} multiple={result?.mime === 'application/zip'} />
-        <a
-          href={ready && url ? url : undefined}
-          download={downloadName}
-          aria-disabled={!ready}
-          onClick={(e) => {
-            if (!ready) e.preventDefault();
-          }}
-          className={`btn btn-primario h-12 w-full text-[1.02rem] ${ready ? '' : 'pointer-events-none opacity-45'}`}
-        >
-          <Download />
-          {label}
-          {result && <span className="font-normal opacity-80">{formatBytes(result.bytes.length)}</span>}
-        </a>
-        <button type="button" className="btn btn-leve w-full" disabled={!result} onClick={onPreview}>
-          <Eye />
-          Conferir como ficou
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <a
+            href={ready && url ? url : undefined}
+            download={downloadName}
+            aria-disabled={!ready}
+            onClick={(e) => {
+              if (!ready) e.preventDefault();
+            }}
+            className={`btn btn-primario h-12 grow text-[1.02rem] lg:[@media(max-height:780px)]:h-11 ${ready ? '' : 'pointer-events-none opacity-45'}`}
+          >
+            <Download />
+            {label}
+            {result && <span className="font-normal opacity-80">{formatBytes(result.bytes.length)}</span>}
+          </a>
+          <button
+            type="button"
+            className="btn btn-contorno h-12 grow @[27rem]:grow-0 lg:[@media(max-height:780px)]:h-11"
+            disabled={!result}
+            onClick={onPreview}
+          >
+            <Eye />
+            Conferir como ficou
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -127,8 +138,11 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function Hint({ children }: { children: ReactNode }) {
-  return <p className="mt-2 text-sm leading-snug text-suave">{children}</p>;
+/** Dica embaixo do campo. As secundárias somem em telas baixas, para o painel caber sem rolar. */
+function Hint({ children, secondary = false }: { children: ReactNode; secondary?: boolean }) {
+  return (
+    <p className={`mt-2 text-sm leading-snug text-suave ${secondary ? 'lg:[@media(max-height:780px)]:hidden' : ''}`}>{children}</p>
+  );
 }
 
 function Segmented<T extends string>({
@@ -143,7 +157,7 @@ function Segmented<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={name}>
+    <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={name}>
       {options.map((o) => (
         <button key={o.value} type="button" role="radio" aria-checked={value === o.value} className="ficha" onClick={() => onChange(o.value)}>
           {o.label}
@@ -170,7 +184,7 @@ function LimitField({ limit, onChange }: { limit: number; onChange: (limit: numb
 
   return (
     <Field label="Limite do site">
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Limite do site">
+      <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Limite do site">
         {LIMITS.map((l) => (
           <button
             key={l}
@@ -210,7 +224,7 @@ function LimitField({ limit, onChange }: { limit: number; onChange: (limit: numb
           {invalid && <p className="mt-1.5 text-sm text-erro">Escreva um tamanho como 3 MB ou 800 KB (mínimo 20 KB).</p>}
         </div>
       ) : (
-        <Hint>Procure no site algo como “tamanho máximo: 2 MB”.</Hint>
+        <Hint secondary>Procure no site algo como “tamanho máximo: 2 MB”.</Hint>
       )}
     </Field>
   );
@@ -226,7 +240,7 @@ function NameField({ value, extension, onChange }: { value: string; extension: s
       <div className="relative">
         <input
           id={id}
-          className="campo pr-14"
+          className="campo pr-14 lg:[@media(max-height:780px)]:h-10"
           value={value}
           placeholder="documento"
           maxLength={80}
