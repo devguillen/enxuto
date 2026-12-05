@@ -126,7 +126,7 @@ O OpenCV para navegador tem ~8 MB. A detecção do Enxuto, com a geometria e a c
 
 ### 6. Acessibilidade
 
-- O [axe](e2e/privacidade.spec.ts) roda no CI e não encontra violações das WCAG 2.1 AA.
+- O [axe](e2e/privacidade.spec.ts) roda no CI, nos temas claro e escuro, e não encontra violações das WCAG 2.1 AA.
 - As páginas podem ser **reordenadas pelo teclado**, com anúncios em português para leitores de tela. Os cantos do recorte são *sliders* acessíveis que andam com as setas (Shift anda 10 px).
 - A fonte é a **Atkinson Hyperlegible**, do Braille Institute, desenhada para quem enxerga mal. O zero cortado (Ø) é de propósito: ele não se confunde com a letra O. Faz sentido num app cujo trabalho é encolher documentos sem deixá-los ilegíveis.
 - O app tem tema escuro, respeita *reduced motion* e oferece "desfazer" para cada exclusão.
@@ -136,7 +136,7 @@ O OpenCV para navegador tem ~8 MB. A detecção do Enxuto, com a geometria e a c
 - **React 19** + **TypeScript** (estrito) + **Vite** + **Tailwind CSS 4**
 - **Web Worker** com **Comlink**, **pdf-lib** (escrita), **pdf.js** (leitura, carregado sob demanda), **fflate**, **dnd-kit**
 - **Vitest**: 125 testes unitários, com imagens sintéticas e projeção de câmera pinhole
-- **Playwright**: 18 testes ponta a ponta no build de produção, desktop e celular, conferindo os arquivos baixados com pdf-lib
+- **Playwright**: 20 testes ponta a ponta no build de produção, desktop e celular, conferindo os arquivos baixados com pdf-lib
 - **PWA** com Workbox; **GitHub Actions** com lint, tipos, testes e deploy no GitHub Pages
 
 ## Rodando na sua máquina
