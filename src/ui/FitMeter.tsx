@@ -41,10 +41,10 @@ export function FitMeter({ processing, limit, multiple }: { processing: Processi
   const key = `${result.size}-${result.fileName}`;
 
   return (
-    <div aria-live="polite" aria-busy={working} className={`rounded-xl p-4 transition-opacity ${working ? 'opacity-60' : ''} ${fits ? 'bg-carimbo-fundo' : 'bg-erro-fundo'}`}>
+    <div aria-live="polite" aria-busy={working} className={`rounded-xl p-4 transition-opacity lg:[@media(max-height:780px)]:px-4 lg:[@media(max-height:780px)]:py-3 ${working ? 'opacity-60' : ''} ${fits ? 'bg-carimbo-fundo' : 'bg-erro-fundo'}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[2rem] leading-none font-extrabold tracking-tight" data-testid="result-size">
+          <p className="text-[2rem] leading-none font-extrabold tracking-tight lg:[@media(max-height:780px)]:text-[1.75rem]" data-testid="result-size">
             {formatBytes(result.size)}
           </p>
           <p className="mt-1 text-sm text-suave">
@@ -60,7 +60,7 @@ export function FitMeter({ processing, limit, multiple }: { processing: Processi
 
       <Bar fraction={fraction} working={working} over={!fits} />
 
-      <p className={`mt-3 font-semibold ${fits ? 'text-tinta' : 'text-erro'}`}>
+      <p className={`mt-3 font-semibold lg:[@media(max-height:780px)]:mt-2 ${fits ? 'text-tinta' : 'text-erro'}`}>
         {fits
           ? diff < limit * 0.02
             ? 'Cabe, bem no limite'
@@ -93,7 +93,7 @@ function Bar({ fraction, working, over = false }: { fraction: number; working: b
   const fill = Math.min(fraction / scale, 1);
   const mark = 1 / scale;
   return (
-    <div className="relative mt-4 h-2.5 rounded-full bg-papel" role="presentation">
+    <div className="relative mt-4 h-2.5 rounded-full bg-papel lg:[@media(max-height:780px)]:mt-3" role="presentation">
       <div
         className={`absolute inset-y-0 left-0 rounded-full transition-[width] duration-500 ease-out motion-reduce:transition-none ${
           over ? 'bg-erro' : 'bg-carimbo'
