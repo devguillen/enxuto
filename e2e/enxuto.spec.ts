@@ -208,3 +208,15 @@ test('a fita do topo volta ao início, com desfazer', async ({ page }) => {
   await page.getByRole('button', { name: 'Desfazer' }).click();
   await expect(page.getByRole('heading', { name: '3 páginas' })).toBeVisible();
 });
+
+test('no computador, as duas telas cabem sem rolar a página', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 657 });
+  await page.goto('/');
+  const pageScroll = () => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+  expect(await pageScroll()).toBe(0);
+  await addFiles(page, 'foto-comprovante.jpg', 'contrato.pdf');
+  await waitForResult(page);
+  expect(await pageScroll()).toBe(0);
+  // O botão de baixar fica à vista, embaixo do painel, sem precisar rolar.
+  await expect(panel(page).getByRole('link', { name: /^Baixar/ })).toBeInViewport({ ratio: 1 });
+});
