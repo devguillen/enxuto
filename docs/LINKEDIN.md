@@ -1,6 +1,6 @@
 # Post para o LinkedIn
 
-> Sugestão de mídia: o `docs/demo.gif` ou um vídeo curto gravado na tela, arrastando uma foto torta do RG e mostrando o carimbo "CABE". A imagem `docs/editor.png` também funciona bem como capa.
+> Sugestão de mídia: a imagem `docs/inicio.png` (a foto torta e o PDF carimbado em 3D) como capa, ou o `docs/demo.gif`.
 
 ---
 
@@ -10,7 +10,7 @@ Quem já mandou documento para o gov.br, para o INSS, para a faculdade ou para o
 
 Construí o **Enxuto** para resolver isso.
 
-Você arrasta as fotos e os PDFs, escolhe o limite do site, e ele devolve um arquivo que cabe, com a melhor qualidade possível. Tudo acontece no navegador: nenhum arquivo sai do seu computador, e o app funciona até sem internet.
+Você arrasta as fotos e os PDFs, escolhe o limite do site, e ele devolve um arquivo que cabe, com a melhor qualidade possível. Tudo acontece no navegador: nenhum arquivo sai do seu computador, e o app funciona até sem internet. E dá para testar na hora com uma foto de exemplo, direto na página.
 
 Algumas coisas que me deram trabalho (e orgulho):
 
@@ -22,7 +22,7 @@ Algumas coisas que me deram trabalho (e orgulho):
 
 🔹 **Privacidade testada, não só prometida.** Um teste automatizado registra toda a rede durante o processamento e falha se algum byte sair do navegador.
 
-Tudo roda num Web Worker, com 125 testes unitários, 15 testes ponta a ponta no navegador e acessibilidade verificada no CI (WCAG 2.1 AA).
+Tudo roda num Web Worker, com 125 testes unitários, 20 testes ponta a ponta no navegador e acessibilidade verificada no CI (WCAG 2.1 AA), nos temas claro e escuro.
 
 Stack: React, TypeScript, Vite, Tailwind, pdf-lib, pdf.js, Vitest, Playwright e GitHub Actions.
 
