@@ -279,6 +279,10 @@
     background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent);
   }
 }
+/* Sobre o bloco branco, a sombra é a de um objeto sobre papel claro, também no tema escuro. */
+.bloco-branco .sombra-chao {
+  background: radial-gradient(closest-side, rgb(15 20 30 / 0.26), transparent);
+}
 @keyframes sombra {
   0%,
   100% {
