@@ -13,7 +13,7 @@ Tudo acontece no navegador: nenhum arquivo é enviado para a internet.
 [![CI](https://github.com/devguillen/enxuto/actions/workflows/ci.yml/badge.svg)](https://github.com/devguillen/enxuto/actions/workflows/ci.yml) ·
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-2448d8)
 
-<img src="docs/demo.gif" width="860" alt="Três fotos de documentos são arrastadas para o app, endireitadas automaticamente e comprimidas até caber em 500 KB; depois, frente e verso do RG vão para uma folha só." />
+<img src="docs/demo.gif" width="860" alt="Da tela inicial ao arquivo pronto: três fotos de documentos entram no app, são endireitadas automaticamente e comprimidas até caber em 500 KB; depois, frente e verso do RG vão para uma folha só." />
 
 </div>
 
@@ -37,6 +37,8 @@ O caminho de sempre é baixar um app cheio de anúncio ou mandar o documento par
 - **Funciona sem internet** depois da primeira visita e pode ser instalado como app.
 - **Dá para testar na hora**: a tela inicial mostra o antes e depois de uma foto torta de comprovante, e um clique abre essa mesma foto no app.
 
+<img src="docs/inicio.png" alt="Tela inicial: à esquerda, o limite do site e os botões; à direita, sobre um bloco branco, a foto torta do celular e o PDF A4 carimbado com CABE, em 3D" />
+
 <table>
   <tr>
     <td width="62%"><img src="docs/paginas.png" alt="Cinco páginas, duas delas endireitadas automaticamente, e o painel mostrando 273 KB de 1 MB com o carimbo CABE" /></td>
@@ -54,7 +56,7 @@ Medidos no Chrome, numa máquina de nuvem de 2 núcleos (um notebook comum é ma
 | 3 fotos de 8 MP + PDF de 3 páginas (2,5 MB) | 500 KB | 360 KB, texto do PDF intacto | 3,9 s |
 | Frente e verso do RG (1,7 MB), preto e branco | qualquer | **15 KB**, ~460 dpi, uma folha | 3,2 s |
 
-O carregamento inicial é de **105 KB** (gzip). O leitor de PDF e o decodificador de HEIC só são baixados por quem precisa deles.
+O carregamento inicial é de **106 KB** (gzip). O leitor de PDF e o decodificador de HEIC só são baixados por quem precisa deles.
 
 ## Como funciona por dentro
 
@@ -130,6 +132,13 @@ O OpenCV para navegador tem ~8 MB. A detecção do Enxuto, com a geometria e a c
 - As páginas podem ser **reordenadas pelo teclado**, com anúncios em português para leitores de tela. Os cantos do recorte são *sliders* acessíveis que andam com as setas (Shift anda 10 px).
 - A fonte é a **Atkinson Hyperlegible**, do Braille Institute, desenhada para quem enxerga mal. O zero cortado (Ø) é de propósito: ele não se confunde com a letra O. Faz sentido num app cujo trabalho é encolher documentos sem deixá-los ilegíveis.
 - O app tem tema escuro, respeita *reduced motion* e oferece "desfazer" para cada exclusão.
+
+### 7. O visual
+
+- **As duas telas ocupam a janela inteira, sem rolar a página.** Na tela das páginas, só a lista de folhas rola, quando são muitas; o painel de envio vai de cima a baixo, com o tamanho e o botão de baixar sempre à vista. Um teste garante isso num notebook de 1366 px.
+- **O antes e o depois de verdade, em 3D**: a foto torta e o PDF que o próprio Enxuto fez dela, com perspectiva, profundidade e sombra no chão, tudo em CSS (sem biblioteca de 3D). O botão "Testar com uma foto de exemplo" abre essa mesma foto no app.
+- A logo é uma **fita de marcar página** presa no topo: de qualquer tela, um clique volta ao início, com desfazer.
+- O resultado ganha o **carimbo "CABE"**, na cor de tinta de carimbo, quando o arquivo fica dentro do limite.
 
 ## Stack
 
