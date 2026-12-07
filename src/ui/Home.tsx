@@ -93,16 +93,22 @@ export function Home({ limit, onLimit, onOpenFiles, onOpenCamera, onSample, load
           </p>
         </main>
 
-        <footer className="hidden pb-6 text-sm text-suave lg:block">Código aberto. Funciona sem internet depois da primeira visita.</footer>
+        <footer className="hidden pb-6 text-sm text-suave lg:block">
+          {/* No computador o link do código fica aqui, para o bloco branco ter a altura toda */}
+          <a className="font-bold underline-offset-4 hover:text-tinta hover:underline" href="https://github.com/devguillen/enxuto">
+            Código aberto no GitHub
+          </a>
+          . Funciona sem internet depois da primeira visita.
+        </footer>
       </div>
 
       {/* O antes e o depois soltos no ar, em 3D */}
       <section
         aria-label="Exemplo de antes e depois"
-        className="relative flex flex-col pt-14 pb-10 pl-5 sm:pl-10 lg:h-dvh lg:min-h-[38rem] lg:justify-center lg:py-0 lg:pl-[clamp(2rem,4vw,5rem)]"
+        className="relative flex flex-col pt-14 pb-10 pl-5 sm:pl-10 lg:h-dvh lg:min-h-[38rem] lg:justify-center lg:py-0 lg:pl-0"
       >
         <a
-          className="absolute top-5 right-5 text-sm font-bold text-suave underline-offset-4 hover:text-tinta hover:underline sm:right-10 lg:top-7 lg:right-[clamp(2rem,4vw,5rem)]"
+          className="absolute top-5 right-5 text-sm font-bold text-suave underline-offset-4 hover:text-tinta hover:underline sm:right-10 lg:hidden"
           href="https://github.com/devguillen/enxuto"
         >
           Código aberto no GitHub
@@ -112,8 +118,8 @@ export function Home({ limit, onLimit, onOpenFiles, onOpenCamera, onSample, load
           só até um pouco depois deles, sem encostar no teto nem no chão. É
           branco também no tema escuro, como uma folha sob a luz.
         */}
-        <div className="bloco-branco w-full rounded-l-[2rem] bg-white px-5 pt-10 pb-20 text-[#16181c] [--color-suave:#5b616b] [--color-tinta:#16181c] sm:pr-10 lg:w-auto lg:self-end lg:pt-[5vh] lg:pb-[calc(5vh+3.25rem)] lg:pr-[clamp(2rem,4vw,5rem)] lg:pl-[clamp(2rem,3.5vw,4rem)]">
-          <div className="mx-auto w-full max-w-[40rem] lg:w-[min(40rem,38vw,(100dvh-18rem)*1.12)]">
+        <div className="bloco-branco w-full rounded-l-[2rem] bg-white px-5 pt-10 pb-20 text-[#16181c] [--color-suave:#5b616b] [--color-tinta:#16181c] sm:pr-10 lg:pt-[4vh] lg:pb-[calc(4vh+3.25rem)] lg:pr-[clamp(2rem,3.5vw,4.5rem)] lg:pl-[clamp(2rem,3.5vw,4.5rem)]">
+          <div className="mx-auto w-full max-w-[40rem] lg:max-w-none lg:w-[min(50rem,43vw,(82dvh-3.25rem)*1.12)]">
             <Stage before={SAMPLE.before} after={SAMPLE.after} />
           </div>
         </div>
