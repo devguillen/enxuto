@@ -32,7 +32,7 @@ export function Stage({ before, after }: Props) {
               className="w-full rounded-[14px] ring-[6px] ring-white shadow-[0_12px_26px_-14px_rgb(15_20_30/0.55)]"
             />
           </div>
-          <figcaption className="mt-6 ml-3 text-sm leading-snug">
+          <figcaption className="mt-10 ml-3 text-sm leading-snug">
             <span className="block font-bold">Foto do celular</span>
             <span className="text-suave sm:whitespace-nowrap">{formatBytes(before)}, torta</span>
           </figcaption>
