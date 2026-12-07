@@ -65,7 +65,7 @@ export function Stage({ before, after }: Props) {
           </div>
           <figcaption className="mt-6 ml-3 text-sm leading-snug">
             <span className="block font-bold">Foto do celular</span>
-            <span className="text-suave">{formatBytes(before)}, torta</span>
+            <span className="text-suave sm:whitespace-nowrap">{formatBytes(before)}, torta</span>
           </figcaption>
         </figure>
 
@@ -77,7 +77,7 @@ export function Stage({ before, after }: Props) {
               alt="Depois: a mesma folha endireitada numa página A4, com o texto nítido"
               width={520}
               height={735}
-              className="w-full rounded-[4px] bg-white shadow-[0_14px_28px_-16px_rgb(15_20_30/0.55)]"
+              className="w-full rounded-[4px] bg-white shadow-[0_14px_28px_-16px_rgb(15_20_30/0.55)] ring-1 ring-black/5"
             />
             <span aria-hidden="true" className="carimbo-3d absolute right-[7%] bottom-[13%] text-[1.35rem] sm:text-[1.75rem]">
               CABE
@@ -85,7 +85,7 @@ export function Stage({ before, after }: Props) {
           </div>
           <figcaption className="mt-6 text-right text-sm leading-snug">
             <span className="block font-bold">PDF para o site</span>
-            <span className="text-suave">{formatBytes(after)}, para um limite de 200 KB</span>
+            <span className="text-suave sm:whitespace-nowrap">{formatBytes(after)}, limite de 200 KB</span>
           </figcaption>
         </figure>
       </div>
